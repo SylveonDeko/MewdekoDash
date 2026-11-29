@@ -19677,6 +19677,8 @@ export const m = {
     newOptionPlaceholder: () => t("tickets", "new_option_placeholder", "Option label"),
     /** New panel */
     newPanel: () => t("tickets", "new_panel", "New panel"),
+    /** The panel is posted here, and you set up its message and buttons on the next screen. */
+    newPanelChannelHint: () => t("tickets", "new_panel_channel_hint", "The panel is posted here, and you set up its message and buttons on the next screen."),
     /** New priority */
     newPriority: () => t("tickets", "new_priority", "New priority"),
     /** New tag */

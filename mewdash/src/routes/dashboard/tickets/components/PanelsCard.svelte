@@ -202,7 +202,7 @@
 
 {#if creating}
   <Sheet title={m.tickets.newPanel()} onclose={() => (creating = false)}>
-    <SettingField label={m.common.channel()} id="new-panel-channel">
+    <SettingField label={m.common.channel()} hint={m.tickets.newPanelChannelHint()} id="new-panel-channel">
       <DiscordSelector id="new-panel-channel" type="channel" options={channels} selected={newChannel} placeholder={m.common.selectChannelPlaceholder()} onchange={(d) => (newChannel = idOrNull(d.selected))} />
     </SettingField>
     {#snippet footer()}

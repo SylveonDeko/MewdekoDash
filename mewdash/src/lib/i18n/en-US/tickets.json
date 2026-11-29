@@ -137,6 +137,7 @@
   "new_case": "New case",
   "new_option_placeholder": "Option label",
   "new_panel": "New panel",
+  "new_panel_channel_hint": "The panel is posted here, and you set up its message and buttons on the next screen.",
   "new_priority": "New priority",
   "new_tag": "New tag",
   "no_matches": "No tickets match",
