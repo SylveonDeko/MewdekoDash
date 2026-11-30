@@ -115,7 +115,7 @@ You can replace it per ticket type with your own text or embed. Use the message 
 | `%ticket.created%` | When the ticket was created |
 | `%modal.<fieldId>%` | The answer to a form field |
 
-The editor also offers `%server%` and `%server.members%` next to these. The rest of the general placeholder set is not applied to this message.
+The general placeholders work here too. `%user%` and the other member ones refer to the person who opened the ticket, and `%channel%` refers to the ticket channel.
 
 ## What happens when a ticket opens
 
@@ -187,11 +187,25 @@ The **Settings** card holds the server-wide options:
 | Setting | Default | What it controls |
 | --- | --- | --- |
 | Transcript channel | none | Where transcript summaries with links are posted |
+| Transcript message | built in embed | Your own text or embed for the transcript post. Shown once a transcript channel is set |
 | Log channel | none | Where ticket creation and blacklist entries are logged |
+| Log message | built in embed | Your own text or embed for the new ticket log. Shown once a log channel is set |
 | DM every transcript to the ticket creator | off | Sends the creator a copy of every transcript |
 | DM the creator on claim and unclaim | off | Notifies the creator when staff claim or release the ticket. Also DMs support role members when a ticket opens |
 | Ping roles when a ticket opens | off | Mentions the support roles and the roles below in each new ticket |
 | Roles to ping | none | Extra roles mentioned when a ticket opens. Shown once pings are on |
+
+The log and transcript messages take the same placeholders as the opening message, apart from the form answers. They add these:
+
+| Placeholder | Value |
+| --- | --- |
+| `%ticket.channel.name%` | The ticket channel's name |
+| `%ticket.type%` | The button or option that opened the ticket |
+| `%ticket.closed%` | When the ticket was closed, transcript message only |
+| `%ticket.transcript%` | Link to the transcript, transcript message only |
+| `%ticket.messages%` | How many messages the ticket had, transcript message only |
+
+Clearing a message brings the built in embed back.
 
 Everything else is set per panel, button or option, as described above. The **Tickets** card lists tickets with search ("Ticket, member, channel or tag"), a status filter (Open, Closed, Archived, All) and a priority filter, 40 at a time with **Show more**. Opening a ticket shows who opened it, when, who claimed it, last activity and its form answers. From the ticket's sheet staff can claim or unclaim, set the **Priority**, link or unlink a **Case**, add **Tags**, add, edit and delete **Notes** (max 1000 characters), close with or without archiving, and open the transcript.
 

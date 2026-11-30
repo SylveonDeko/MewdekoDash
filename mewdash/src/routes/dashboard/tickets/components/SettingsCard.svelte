@@ -7,6 +7,7 @@
   import DiscordSelector from "$lib/components/forms/DiscordSelector.svelte";
   import SettingField from "$lib/components/forms/SettingField.svelte";
   import ToggleRow from "$lib/components/forms/ToggleRow.svelte";
+  import MessageField from "$lib/components/plugin/MessageField.svelte";
   import PluginCard from "$lib/components/plugin/PluginCard.svelte";
   import type { AutoSave } from "$lib/utils/autoSave.svelte";
   import { idBigints, idOrNull, idStrings, type Named } from "../ticketModel";
@@ -24,6 +25,8 @@
   const initial = untrack(() => settings);
   let transcriptChannel = $state<string | null>(initial.transcriptChannelId ? String(initial.transcriptChannelId) : null);
   let logChannel = $state<string | null>(initial.logChannelId ? String(initial.logChannelId) : null);
+  let logMessage = $state(initial.logMessageJson ?? "");
+  let transcriptMessage = $state(initial.transcriptMessageJson ?? "");
   let dmTranscript = $state(initial.dmTranscriptOnClose ?? false);
   let staffPings = $state(initial.enableStaffPings ?? false);
   let dmNotifications = $state(initial.enableDmNotifications ?? false);
@@ -44,6 +47,39 @@
         throw err;
       }
     });
+  }
+
+  const ticketGroup = $derived(m.tickets.placeholderGroup());
+  const logPlaceholders = $derived([
+    { category: ticketGroup, name: "%ticket.id%", description: m.tickets.phTicketId() },
+    { category: ticketGroup, name: "%ticket.channel%", description: m.tickets.phTicketChannel() },
+    { category: ticketGroup, name: "%ticket.channel.name%", description: m.tickets.phTicketChannelName() },
+    { category: ticketGroup, name: "%ticket.type%", description: m.tickets.phTicketType() },
+    { category: ticketGroup, name: "%ticket.user%", description: m.tickets.phTicketUser() },
+    { category: ticketGroup, name: "%ticket.user.mention%", description: m.tickets.phTicketUserMention() },
+    { category: ticketGroup, name: "%ticket.user.id%", description: m.tickets.phTicketUserId() },
+    { category: ticketGroup, name: "%ticket.user.avatar%", description: m.tickets.phTicketUserAvatar() },
+    { category: ticketGroup, name: "%ticket.created%", description: m.tickets.phTicketCreated() }
+  ]);
+  const serverPlaceholders = $derived([
+    { category: m.features.categoryServer(), name: "%server%", description: m.placeholders.server() },
+    { category: m.features.categoryServer(), name: "%server.members%", description: m.placeholders.serverMembers() }
+  ]);
+  const transcriptPlaceholders = $derived([
+    ...logPlaceholders,
+    { category: ticketGroup, name: "%ticket.closed%", description: m.tickets.phTicketClosed() },
+    { category: ticketGroup, name: "%ticket.transcript%", description: m.tickets.phTicketTranscript() },
+    { category: ticketGroup, name: "%ticket.messages%", description: m.tickets.phTicketMessages() }
+  ]);
+
+  function saveMessage(kind: "transcript" | "log", message: string) {
+    if (kind === "transcript") transcriptMessage = message;
+    else logMessage = message;
+    autoSave.schedule(`${kind}-message`, () =>
+      kind === "transcript"
+        ? ticketApi.setTicketTranscriptMessage(guildId, message)
+        : ticketApi.setTicketLogMessage(guildId, message)
+    );
   }
 
   function saveDmTranscript(enabled: boolean) {
@@ -104,6 +140,28 @@
       />
     </SettingField>
   </div>
+
+  {#if transcriptChannel}
+    <MessageField
+      value={transcriptMessage}
+      previewTitle={m.tickets.transcriptMessage()}
+      icon="fa-ticket"
+      placeholder={m.tickets.transcriptMessagePlaceholder()}
+      placeholders={[...transcriptPlaceholders, ...serverPlaceholders]}
+      onchange={(message) => saveMessage("transcript", message)}
+    />
+  {/if}
+
+  {#if logChannel}
+    <MessageField
+      value={logMessage}
+      previewTitle={m.tickets.logMessage()}
+      icon="fa-ticket"
+      placeholder={m.tickets.logMessagePlaceholder()}
+      placeholders={[...logPlaceholders, ...serverPlaceholders]}
+      onchange={(message) => saveMessage("log", message)}
+    />
+  {/if}
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
     <ToggleRow colors={$colorStore} checked={dmTranscript} title={m.tickets.dmTranscriptEveryTicket()} onchange={saveDmTranscript} />

@@ -291,6 +291,8 @@ export interface TicketSettings {
   defaultMaxTickets?: number;
   blacklistedUsers?: bigint[];
   dmTranscriptOnClose?: boolean;
+  logMessageJson?: string | null;
+  transcriptMessageJson?: string | null;
   enableStaffPings?: boolean;
   enableDmNotifications?: boolean;
   notificationRoles?: bigint[];

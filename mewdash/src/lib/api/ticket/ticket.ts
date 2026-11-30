@@ -887,4 +887,24 @@ export const ticketApi = {
    */
   setTicketLogChannel: (guildId: bigint, request: SetChannelRequest) =>
     apiRequest<void>(`ticket/${guildId}/settings/log-channel`, "PUT", request),
+
+  /**
+   * Sets the message posted in the log channel when a ticket opens
+   * @param guildId The guild ID
+   * @param message Plain text or embed JSON, blank for the built in embed
+   */
+  setTicketLogMessage: (guildId: bigint, message: string) =>
+    apiRequest<void>(`ticket/${guildId}/settings/log-message`, "PUT", {
+      message,
+    }),
+
+  /**
+   * Sets the message posted in the transcript channel when a ticket closes
+   * @param guildId The guild ID
+   * @param message Plain text or embed JSON, blank for the built in embed
+   */
+  setTicketTranscriptMessage: (guildId: bigint, message: string) =>
+    apiRequest<void>(`ticket/${guildId}/settings/transcript-message`, "PUT", {
+      message,
+    }),
 };

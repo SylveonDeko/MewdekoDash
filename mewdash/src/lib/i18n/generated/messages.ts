@@ -19635,6 +19635,10 @@ export const m = {
     loadComponentFailed: () => t("tickets", "load_component_failed", "Could not load the settings"),
     /** Could not load the panel */
     loadPanelFailed: () => t("tickets", "load_panel_failed", "Could not load the panel"),
+    /** Log message */
+    logMessage: () => t("tickets", "log_message", "Log message"),
+    /** Message posted when a ticket opens */
+    logMessagePlaceholder: () => t("tickets", "log_message_placeholder", "Message posted when a ticket opens"),
     /** Max open tickets per member */
     maxActiveTickets: () => t("tickets", "max_active_tickets", "Max open tickets per member"),
     /** Menu placeholder */
@@ -19757,10 +19761,20 @@ export const m = {
     phModalAnswer: () => t("tickets", "ph_modal_answer", "The member's answer to this field"),
     /** The ticket channel */
     phTicketChannel: () => t("tickets", "ph_ticket_channel", "The ticket channel"),
+    /** The ticket channel's name */
+    phTicketChannelName: () => t("tickets", "ph_ticket_channel_name", "The ticket channel's name"),
+    /** When the ticket was closed */
+    phTicketClosed: () => t("tickets", "ph_ticket_closed", "When the ticket was closed"),
     /** When the ticket was opened */
     phTicketCreated: () => t("tickets", "ph_ticket_created", "When the ticket was opened"),
     /** The ticket number */
     phTicketId: () => t("tickets", "ph_ticket_id", "The ticket number"),
+    /** How many messages the ticket had */
+    phTicketMessages: () => t("tickets", "ph_ticket_messages", "How many messages the ticket had"),
+    /** Link to the transcript */
+    phTicketTranscript: () => t("tickets", "ph_ticket_transcript", "Link to the transcript"),
+    /** The button or option that opened it */
+    phTicketType: () => t("tickets", "ph_ticket_type", "The button or option that opened it"),
     /** The member who opened it */
     phTicketUser: () => t("tickets", "ph_ticket_user", "The member who opened it"),
     /** Their avatar */
@@ -19865,6 +19879,10 @@ export const m = {
     transcriptLoadFailed: () => t("tickets", "transcript_load_failed", "Failed to load transcript"),
     /** Loading transcript... */
     transcriptLoading: () => t("tickets", "transcript_loading", "Loading transcript..."),
+    /** Transcript message */
+    transcriptMessage: () => t("tickets", "transcript_message", "Transcript message"),
+    /** Message posted when a ticket closes */
+    transcriptMessagePlaceholder: () => t("tickets", "transcript_message_placeholder", "Message posted when a ticket closes"),
     /** {count} message • {timestamp} */
     transcriptMetaOne: (p: { count: P; timestamp: P }) => t("tickets", "transcript_meta_one", "{count} message • {timestamp}", p),
     /** {count} messages • {timestamp} */
