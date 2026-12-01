@@ -200,6 +200,7 @@ The log and transcript messages take the same placeholders as the opening messag
 | Placeholder | Value |
 | --- | --- |
 | `%ticket.channel.name%` | The ticket channel's name |
+| `%ticket.category%` | The category the ticket channel is in |
 | `%ticket.type%` | The button or option that opened the ticket |
 | `%ticket.closed%` | When the ticket was closed, transcript message only |
 | `%ticket.transcript%` | Link to the transcript, transcript message only |

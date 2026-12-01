@@ -178,6 +178,7 @@
   "panels_empty": "No panels yet",
   "panels_recreated": "Posted {count} panels again",
   "ph_modal_answer": "The member's answer to this field",
+  "ph_ticket_category": "The category the ticket channel is in",
   "ph_ticket_channel": "The ticket channel",
   "ph_ticket_channel_name": "The ticket channel's name",
   "ph_ticket_closed": "When the ticket was closed",

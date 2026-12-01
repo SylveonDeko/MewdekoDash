@@ -19759,6 +19759,8 @@ export const m = {
     panelsRecreated: (p: { count: P }) => t("tickets", "panels_recreated", "Posted {count} panels again", p),
     /** The member's answer to this field */
     phModalAnswer: () => t("tickets", "ph_modal_answer", "The member's answer to this field"),
+    /** The category the ticket channel is in */
+    phTicketCategory: () => t("tickets", "ph_ticket_category", "The category the ticket channel is in"),
     /** The ticket channel */
     phTicketChannel: () => t("tickets", "ph_ticket_channel", "The ticket channel"),
     /** The ticket channel's name */

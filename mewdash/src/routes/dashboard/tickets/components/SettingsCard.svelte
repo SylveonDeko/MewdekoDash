@@ -54,6 +54,7 @@
     { category: ticketGroup, name: "%ticket.id%", description: m.tickets.phTicketId() },
     { category: ticketGroup, name: "%ticket.channel%", description: m.tickets.phTicketChannel() },
     { category: ticketGroup, name: "%ticket.channel.name%", description: m.tickets.phTicketChannelName() },
+    { category: ticketGroup, name: "%ticket.category%", description: m.tickets.phTicketCategory() },
     { category: ticketGroup, name: "%ticket.type%", description: m.tickets.phTicketType() },
     { category: ticketGroup, name: "%ticket.user%", description: m.tickets.phTicketUser() },
     { category: ticketGroup, name: "%ticket.user.mention%", description: m.tickets.phTicketUserMention() },
