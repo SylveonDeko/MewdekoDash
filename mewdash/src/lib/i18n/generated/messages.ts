@@ -15529,6 +15529,10 @@ export const m = {
     categorySuggest: () => t("placeholders", "category_suggest", "Suggestions"),
     /** Placeholders for suggestion system */
     categorySuggestDescription: () => t("placeholders", "category_suggest_description", "Placeholders for suggestion system"),
+    /** Tickets */
+    categoryTicket: () => t("placeholders", "category_ticket", "Tickets"),
+    /** Placeholders for the messages the ticket system posts */
+    categoryTicketDescription: () => t("placeholders", "category_ticket_description", "Placeholders for the messages the ticket system posts"),
     /** Time/date */
     categoryTime: () => t("placeholders", "category_time", "Time/date"),
     /** Time and date placeholders */
@@ -15883,6 +15887,20 @@ export const m = {
     supportersSummary: () => t("placeholders", "supporters_summary", "Ready made sentence about supporter count"),
     /** Returns anything the user has written after the trigger */
     target: () => t("placeholders", "target", "Returns anything the user has written after the trigger"),
+    /** The category the ticket channel is in, for log and transcript messages */
+    ticketCategory: () => t("placeholders", "ticket_category", "The category the ticket channel is in, for log and transcript messages"),
+    /** The ticket channel's name, for log and transcript messages */
+    ticketChannelName: () => t("placeholders", "ticket_channel_name", "The ticket channel's name, for log and transcript messages"),
+    /** When the ticket was closed, for the transcript message */
+    ticketClosed: () => t("placeholders", "ticket_closed", "When the ticket was closed, for the transcript message"),
+    /** How many messages the ticket had, for the transcript message */
+    ticketMessages: () => t("placeholders", "ticket_messages", "How many messages the ticket had, for the transcript message"),
+    /** The member's answer to a form field, for the opening message */
+    ticketModal: () => t("placeholders", "ticket_modal", "The member's answer to a form field, for the opening message"),
+    /** Link to the transcript, for the transcript message */
+    ticketTranscript: () => t("placeholders", "ticket_transcript", "Link to the transcript, for the transcript message"),
+    /** The button or option that opened the ticket, for log and transcript messages */
+    ticketType: () => t("placeholders", "ticket_type", "The button or option that opened the ticket, for log and transcript messages"),
     /** Tier with the most supporters */
     tierPopular: () => t("placeholders", "tier_popular", "Tier with the most supporters"),
     /** How many are on the most popular tier */

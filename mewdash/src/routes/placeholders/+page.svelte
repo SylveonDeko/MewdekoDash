@@ -44,7 +44,8 @@
     { id: "giveaway", name: m.placeholders.categoryGiveaway(), icon: "fa-gift" },
     { id: "ban", name: m.placeholders.categoryBan(), icon: "fa-gavel" },
     { id: "inviter", name: m.placeholders.categoryInviter(), icon: "fa-envelope" },
-    { id: "xp", name: m.placeholders.categoryXp(), icon: "fa-star" }
+    { id: "xp", name: m.placeholders.categoryXp(), icon: "fa-star" },
+    { id: "ticket", name: m.placeholders.categoryTicket(), icon: "fa-ticket" }
   ]);
 
   // Placeholder data structure
@@ -389,6 +390,27 @@
         { code: "%xp.date%", description: m.placeholders.xpDate() },
         { code: "%xp.timestamp%", description: m.placeholders.xpTimestamp() },
         { code: "%xp.timestamp.relative%", description: m.placeholders.xpTimestampRelative() }
+      ]
+    },
+    {
+      id: "ticket",
+      name: m.placeholders.categoryTicket(),
+      description: m.placeholders.categoryTicketDescription(),
+      placeholders: [
+        { code: "%ticket.id%", description: m.tickets.phTicketId(), example: "9" },
+        { code: "%ticket.channel%", description: m.tickets.phTicketChannel(), example: "#ticket-9" },
+        { code: "%ticket.channel.name%", description: m.placeholders.ticketChannelName(), example: "ticket-9" },
+        { code: "%ticket.category%", description: m.placeholders.ticketCategory(), example: "Support" },
+        { code: "%ticket.type%", description: m.placeholders.ticketType(), example: "General Questions" },
+        { code: "%ticket.user%", description: m.tickets.phTicketUser(), example: "Username" },
+        { code: "%ticket.user.mention%", description: m.tickets.phTicketUserMention(), example: "@Username" },
+        { code: "%ticket.user.id%", description: m.tickets.phTicketUserId(), example: "123456789012345678" },
+        { code: "%ticket.user.avatar%", description: m.tickets.phTicketUserAvatar(), example: "https://cdn.discordapp.com/avatars/..." },
+        { code: "%ticket.created%", description: m.tickets.phTicketCreated() },
+        { code: "%ticket.closed%", description: m.placeholders.ticketClosed() },
+        { code: "%ticket.messages%", description: m.placeholders.ticketMessages(), example: "8" },
+        { code: "%ticket.transcript%", description: m.placeholders.ticketTranscript() },
+        { code: "%modal.<fieldId>%", description: m.placeholders.ticketModal() }
       ]
     }
   ]);
