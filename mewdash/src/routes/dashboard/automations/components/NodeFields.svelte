@@ -255,7 +255,7 @@
         <div class="space-y-2">
           {#if list(field.name).length}
             <div class="flex flex-wrap gap-2">
-              {#each list(field.name) as emoji (emoji)}
+              {#each list(field.name) as emoji, index (`${index}:${emoji}`)}
                 {@const name = emojiLabel(emoji, ctx.emojis)}
                 <span
                   class="inline-flex items-center gap-1 pl-3 rounded-lg border text-sm"

@@ -51,7 +51,7 @@
       ? [
           { label: m.currency.statMoneySupply(), value: formatNumber(analytics.snapshot.moneySupply), sub: m.currency.statHolders({ count: formatNumber(analytics.snapshot.holders) }) },
           { label: m.currency.statNetChange(), value: formatSigned(analytics.snapshot.netChange), sub: m.currency.statOverDays({ count: analytics.windowDays }) },
-          { label: m.currency.statGini(), value: analytics.snapshot.gini.toFixed(3), sub: m.currency.statTopTen({ share: formatPercent(analytics.snapshot.topTenPercentShare) }) },
+          { label: m.currency.statGini(), value: Number(analytics.snapshot.gini).toFixed(3), sub: m.currency.statTopTen({ share: formatPercent(analytics.snapshot.topTenPercentShare) }) },
           { label: m.currency.statMedian(), value: formatNumber(analytics.snapshot.median), sub: m.currency.statMean({ value: formatNumber(analytics.snapshot.mean) }) }
         ]
       : []

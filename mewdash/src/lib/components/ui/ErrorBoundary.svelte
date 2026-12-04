@@ -37,14 +37,17 @@
         // Prevent error propagation to avoid page freeze
         event.preventDefault();
 
-        hasError = true;
-        errorDetails = {
+        const details = {
           message: event.error?.message || event.message,
           filename: event.filename,
           lineno: event.lineno,
           colno: event.colno,
           stack: event.error?.stack
         };
+        queueMicrotask(() => {
+          hasError = true;
+          errorDetails = details;
+        });
       };
 
       // Global handler for unhandled promise rejections
@@ -54,12 +57,15 @@
         // Prevent default handling to avoid page freeze
         event.preventDefault();
 
-        hasError = true;
-        errorDetails = {
+        const details = {
           message: event.reason?.message || "Unhandled promise rejection",
           reason: event.reason,
           stack: event.reason?.stack
         };
+        queueMicrotask(() => {
+          hasError = true;
+          errorDetails = details;
+        });
       };
 
       window.addEventListener("error", handleError);

@@ -66,11 +66,17 @@ async function makeRequest(
   headers: HeadersInit,
   body?: BodyInit,
 ) {
-  const response = await fetch(url, {
-    method,
-    headers,
-    body,
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method,
+      headers,
+      body,
+    });
+  } catch (error) {
+    logger.warn(`The bot did not answer ${method} ${new URL(url).pathname}:`, error);
+    return json({ error: "The bot could not be reached." }, { status: 502 });
+  }
 
   try {
     const text = await response.text();

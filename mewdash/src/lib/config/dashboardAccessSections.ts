@@ -15,6 +15,7 @@ const sectionsByHref: Record<string, string[]> = {
   "/dashboard/achievements": ["Achievements"],
   "/dashboard/auditlog": ["AuditLog"],
   "/dashboard/automations": ["Automations"],
+  "/dashboard/globallist": ["GlobalList"],
   "/dashboard/birthday": ["Birthday"],
   "/dashboard/wordoftheday": ["WordOfTheDay"],
   "/dashboard/chatsaver": ["Chat"],

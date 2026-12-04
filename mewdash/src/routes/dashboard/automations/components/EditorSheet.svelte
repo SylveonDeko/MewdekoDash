@@ -140,7 +140,7 @@
     <div class="rounded-xl border p-3 space-y-1" style="background: #ef444415; border-color: #ef444440;" role="alert">
       <p class="text-sm font-semibold" style="color: {$colorStore.text}">{m.automations.errorsTitle()}</p>
       <ul class="space-y-1">
-        {#each errors as error (`${error.path}:${error.message}`)}
+        {#each errors as error, index (`${index}:${error.path}:${error.message}`)}
           <li class="text-sm break-words" style="color: {$colorStore.text}">
             {#if error.path}<span class="font-mono text-xs">{error.path}</span>: {/if}{error.message}
           </li>

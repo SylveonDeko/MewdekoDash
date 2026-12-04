@@ -205,6 +205,15 @@ export const allDashboardFeatures: NavigationItem[] = [
     keywords: ["automations", "automation", "triggers", "actions", "rules", "workflows", "no code", "when", "then", "templates"],
   },
   {
+    label: m.features.globallistName,
+    icon: "fa-utility-duo fa-regular fa-user-xmark",
+    href: "/dashboard/globallist",
+    category: "Security",
+    categoryLabel: m.features.categorySecurity,
+    description: m.features.globallistDescription,
+    keywords: ["global list", "global ban", "bad users", "blocklist", "scammers", "raiders", "spam bots", "report user", "quarantine", "shared list"],
+  },
+  {
     label: m.features.formsName,
     icon: "fa-utility-duo fa-regular fa-clipboard",
     href: "/dashboard/forms",
@@ -592,6 +601,15 @@ export const ownerFeatures: NavigationItem[] = [
     keywords: ["leave feedback", "kick feedback", "why removed", "churn", "exit survey"],
   },
   {
+    label: m.features.globallistReviewName,
+    icon: "fa-utility-duo fa-regular fa-clipboard",
+    href: "/owner/global-list",
+    category: "Analytics",
+    categoryLabel: m.features.analyticsName,
+    description: m.features.globallistReviewDescription,
+    keywords: ["global list", "review queue", "appeals", "reviewers", "reporter standing", "approve", "reject", "bad users"],
+  },
+  {
     label: m.features.formFunnelName,
     icon: "fa-utility-duo fa-regular fa-clipboard-check",
     href: "/owner/forms",
@@ -668,6 +686,7 @@ export const navigationGroups: NavigationGroup[] = [
     hrefs: [
       "/dashboard/chat-triggers",
       "/dashboard/automations",
+      "/dashboard/globallist",
       "/dashboard/tickets",
       "/dashboard/forms",
       "/dashboard/invites",

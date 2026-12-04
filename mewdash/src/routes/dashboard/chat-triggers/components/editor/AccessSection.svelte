@@ -20,6 +20,7 @@
       trigger.staffOnly,
       trigger.nsfwOnly,
       trigger.allowBots,
+      trigger.matchEmbeds,
       !!trigger.allowedChannelIds,
       !!trigger.deniedChannelIds,
       !!trigger.deniedRoleIds
@@ -38,6 +39,13 @@
     <ToggleRow colors={$colorStore} checked={trigger.staffOnly} title={m.chatTriggers.staffOnly()} onchange={(v) => change({ staffOnly: v })} />
     <ToggleRow colors={$colorStore} checked={trigger.nsfwOnly} title={m.chatTriggers.nsfwOnly()} onchange={(v) => change({ nsfwOnly: v })} />
     <ToggleRow colors={$colorStore} checked={trigger.allowBots} title={m.chatTriggers.allowBots()} onchange={(v) => change({ allowBots: v })} />
+    <ToggleRow
+      colors={$colorStore}
+      checked={trigger.matchEmbeds}
+      title={m.chatTriggers.advancedMatchEmbeds()}
+      subtitle={m.chatTriggers.advancedMatchEmbedsHint()}
+      onchange={(v) => change({ matchEmbeds: v })}
+    />
   </div>
 
   <SettingField label={m.chatTriggers.allowedChannels()} id="ct-allowed-channels">

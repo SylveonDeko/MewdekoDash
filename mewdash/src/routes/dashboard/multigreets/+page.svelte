@@ -4,7 +4,7 @@
   import { goto } from "$app/navigation";
   import { fade } from "svelte/transition";
   import type { PageData } from "./$types";
-  import { clientApi } from "$lib/api/index.ts";
+  import { clientApi, greetMessagesApi, type GreetMessage, type GreetMessageKind } from "$lib/api/index.ts";
   import { currentGuild } from "$lib/stores/currentGuild.ts";
   import { currentInstance } from "$lib/stores/instanceStore.ts";
   import { colorStore } from "$lib/stores/colorStore.ts";
@@ -25,6 +25,7 @@
 
   let channels: Array<{ id: string; name: string }> = $state([]);
   let roles: Array<{ id: string; name: string; color?: number }> = $state([]);
+  let greetMessages: Partial<Record<GreetMessageKind, GreetMessage>> | null = $state(null);
   let showNotification = $state(false);
   let notificationMessage = $state("");
   let notificationType: "success" | "error" = $state("success");
@@ -45,7 +46,18 @@
     }, 3000);
   }
 
+  async function loadGreetMessages(id: bigint) {
+    try {
+      greetMessages = await greetMessagesApi.getAll(id);
+    } catch (err) {
+      logger.error("Failed to load greet messages:", err);
+      greetMessages = {};
+    }
+  }
+
   async function loadGuildData(id: bigint) {
+    greetMessages = null;
+    void loadGreetMessages(id);
     try {
       const [loadedChannels, loadedRoles] = await Promise.all([clientApi.getTextChannels(id), clientApi.getRoles(id)]);
       channels = loadedChannels;
@@ -93,33 +105,38 @@
   {#if guildId}
     {#key guildId}
       <JoinMessagesCard {guildId} {channels} {autoSave} user={data.user} onerror={(message) => notify(message, "error")} />
-      <GreetMessageCard
-        {guildId}
-        kind="bye"
-        title={m.multigreets.cardByeTitle()}
-        {channels}
-        {autoSave}
-        user={data.user}
-        onerror={(message) => notify(message, "error")}
-      />
-      <GreetMessageCard
-        {guildId}
-        kind="dmgreet"
-        title={m.multigreets.cardDmTitle()}
-        {channels}
-        {autoSave}
-        user={data.user}
-        onerror={(message) => notify(message, "error")}
-      />
-      <GreetMessageCard
-        {guildId}
-        kind="boost"
-        title={m.multigreets.cardBoostTitle()}
-        {channels}
-        {autoSave}
-        user={data.user}
-        onerror={(message) => notify(message, "error")}
-      />
+      {#if greetMessages}
+        <GreetMessageCard
+          {guildId}
+          kind="bye"
+          initial={greetMessages?.bye ?? null}
+          title={m.multigreets.cardByeTitle()}
+          {channels}
+          {autoSave}
+          user={data.user}
+          onerror={(message) => notify(message, "error")}
+        />
+        <GreetMessageCard
+          {guildId}
+          kind="dmgreet"
+          initial={greetMessages?.dmgreet ?? null}
+          title={m.multigreets.cardDmTitle()}
+          {channels}
+          {autoSave}
+          user={data.user}
+          onerror={(message) => notify(message, "error")}
+        />
+        <GreetMessageCard
+          {guildId}
+          kind="boost"
+          initial={greetMessages?.boost ?? null}
+          title={m.multigreets.cardBoostTitle()}
+          {channels}
+          {autoSave}
+          user={data.user}
+          onerror={(message) => notify(message, "error")}
+        />
+      {/if}
       <JoinRolesCard {guildId} {roles} {autoSave} onerror={(message) => notify(message, "error")} />
       <VerificationCard
         {guildId}

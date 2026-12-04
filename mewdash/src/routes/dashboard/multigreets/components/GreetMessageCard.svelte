@@ -18,10 +18,11 @@
     channels: Array<{ id: string; name: string }>;
     autoSave: AutoSave;
     user?: DiscordUser | null;
+    initial?: GreetMessage | null;
     onerror: (message: string) => void;
   }
 
-  let { guildId, kind, title, channels, autoSave, user = null, onerror }: Props = $props();
+  let { guildId, kind, title, channels, autoSave, user = null, initial = null, onerror }: Props = $props();
 
   let setting: GreetMessage | null = $state(null);
   let deleteAfter = $state("");
@@ -74,6 +75,11 @@
   }
 
   onMount(() => {
+    if (initial) {
+      setting = initial;
+      deleteAfter = String(initial.deleteAfter);
+      return;
+    }
     void load();
   });
 </script>

@@ -67,6 +67,7 @@ export function newTrigger(guildId: bigint): ChatTrigger {
     eventChannelId: 0n,
     eventRoleId: 0n,
     allowBots: false,
+    matchEmbeds: false,
     nextTriggerId: null,
     replyToTrigger: false,
     deleteResponseAfter: 0,

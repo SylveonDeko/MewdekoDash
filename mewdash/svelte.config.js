@@ -7,6 +7,9 @@ export default {
     adapter: adapter({ out: "out" }),
     prerender: {
       handleHttpError: "warn"
+    },
+    version: {
+      pollInterval: 5 * 60 * 1000
     }
   },
   preprocess: vitePreprocess(),

@@ -1,5 +1,7 @@
 {
   "active_hours": "Only active at certain hours",
+  "advanced_match_embeds": "Match embed text too",
+  "advanced_match_embeds_hint": "When the message text matches nothing, checks the embed title, description, fields, author and footer. Turn on bots as well to match bot embeds.",
   "allow_bots": "Respond to bots instead of people",
   "allow_target": "Allow naming a target",
   "allowed_channels": "Only in these channels",

@@ -10,6 +10,7 @@ import {
   shouldRefreshToken,
 } from "../../routes/api/discord/discordAuth";
 import { sessionManager } from "$lib/server/redisSession";
+import { demoUser, isDemoRequest } from "$lib/server/demoMode";
 import CryptoJS from "crypto-js";
 
 // Track failed refresh attempts to prevent infinite loops
@@ -19,6 +20,8 @@ export async function authenticateUser(
   event: RequestEvent,
   cookies: Cookies,
 ): Promise<DiscordUser | null> {
+  if (isDemoRequest(event)) return demoUser();
+
   try {
     // Try to get user from Redis session first
     const sessionId = cookies.get("discord_session_id");

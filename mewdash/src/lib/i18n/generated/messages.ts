@@ -5791,6 +5791,10 @@ export const m = {
   chatTriggers: {
     /** Only active at certain hours */
     activeHours: () => t("chat-triggers", "active_hours", "Only active at certain hours"),
+    /** Match embed text too */
+    advancedMatchEmbeds: () => t("chat-triggers", "advanced_match_embeds", "Match embed text too"),
+    /** When the message text matches nothing, checks the embed title, description, fields, aut... */
+    advancedMatchEmbedsHint: () => t("chat-triggers", "advanced_match_embeds_hint", "When the message text matches nothing, checks the embed title, description, fields, author and footer. Turn on bots as well to match bot embeds."),
     /** Respond to bots instead of people */
     allowBots: () => t("chat-triggers", "allow_bots", "Respond to bots instead of people"),
     /** Allow naming a target */
@@ -9171,6 +9175,14 @@ export const m = {
     giveawaysDescription: () => t("features", "giveaways_description", "Manage server giveaways"),
     /** Giveaways */
     giveawaysName: () => t("features", "giveaways_name", "Giveaways"),
+    /** Report harmful users and act on the shared list */
+    globallistDescription: () => t("features", "globallist_description", "Report harmful users and act on the shared list"),
+    /** Global list */
+    globallistName: () => t("features", "globallist_name", "Global list"),
+    /** Review reports and appeals on the global list */
+    globallistReviewDescription: () => t("features", "globallist_review_description", "Review reports and appeals on the global list"),
+    /** List review */
+    globallistReviewName: () => t("features", "globallist_review_name", "List review"),
     /** All */
     groupAll: () => t("features", "group_all", "All"),
     /** Essentials */
@@ -11393,6 +11405,172 @@ export const m = {
     viewDrafts: () => t("giveaways", "view_drafts", "Drafts"),
     /** Running */
     viewRunning: () => t("giveaways", "view_running", "Running"),
+  },
+  globallist: {
+    /** Alert only */
+    actionAlert: () => t("globallist", "action_alert", "Alert only"),
+    /** Do nothing */
+    actionIgnore: () => t("globallist", "action_ignore", "Do nothing"),
+    /** Quarantine role */
+    actionQuarantineRole: () => t("globallist", "action_quarantine_role", "Quarantine role"),
+    /** When a listed user joins */
+    actionsTitle: () => t("globallist", "actions_title", "When a listed user joins"),
+    /** Add screenshot */
+    addScreenshot: () => t("globallist", "add_screenshot", "Add screenshot"),
+    /** Also act on current members when an entry is approved */
+    applyExistingLabel: () => t("globallist", "apply_existing_label", "Also act on current members when an entry is approved"),
+    /** Reported by you */
+    badgeReportedByYou: () => t("globallist", "badge_reported_by_you", "Reported by you"),
+    /** You confirmed */
+    badgeVotedConfirm: () => t("globallist", "badge_voted_confirm", "You confirmed"),
+    /** You disputed */
+    badgeVotedDispute: () => t("globallist", "badge_voted_dispute", "You disputed"),
+    /** Harassment */
+    categoryHarassment: () => t("globallist", "category_harassment", "Harassment"),
+    /** Impersonation */
+    categoryImpersonation: () => t("globallist", "category_impersonation", "Impersonation"),
+    /** NSFW */
+    categoryNsfw: () => t("globallist", "category_nsfw", "NSFW"),
+    /** Other reasons */
+    categoryOther: () => t("globallist", "category_other", "Other reasons"),
+    /** Raiding */
+    categoryRaiding: () => t("globallist", "category_raiding", "Raiding"),
+    /** Scamming */
+    categoryScamming: () => t("globallist", "category_scamming", "Scamming"),
+    /** Spam bot */
+    categorySpamBot: () => t("globallist", "category_spam_bot", "Spam bot"),
+    /** Reports */
+    entryReportsTitle: () => t("globallist", "entry_reports_title", "Reports"),
+    /** Screenshot {number} */
+    entryScreenshotAlt: (p: { number: P }) => t("globallist", "entry_screenshot_alt", "Screenshot {number}", p),
+    /** Entry {id} */
+    entryTitle: (p: { id: P }) => t("globallist", "entry_title", "Entry {id}", p),
+    /** That user is already on the list. */
+    errorAlreadyListed: () => t("globallist", "error_already_listed", "That user is already on the list."),
+    /** This server already reported that user. */
+    errorAlreadyReported: () => t("globallist", "error_already_reported", "This server already reported that user."),
+    /** This server can no longer report users. */
+    errorBlocked: () => t("globallist", "error_blocked", "This server can no longer report users."),
+    /** This server reached its daily report limit. */
+    errorDailyCap: () => t("globallist", "error_daily_cap", "This server reached its daily report limit."),
+    /** A screenshot could not be read. */
+    errorInvalidImage: () => t("globallist", "error_invalid_image", "A screenshot could not be read."),
+    /** That user cannot be reported. */
+    errorInvalidTarget: () => t("globallist", "error_invalid_target", "That user cannot be reported."),
+    /** Failed to load the global list */
+    errorLoad: () => t("globallist", "error_load", "Failed to load the global list"),
+    /** Add a message link or a screenshot. */
+    errorNoEvidence: () => t("globallist", "error_no_evidence", "Add a message link or a screenshot."),
+    /** Give a reason. */
+    errorNoReason: () => t("globallist", "error_no_reason", "Give a reason."),
+    /** This server cannot vote on that entry. */
+    errorNotAllowed: () => t("globallist", "error_not_allowed", "This server cannot vote on that entry."),
+    /** That entry is no longer open. */
+    errorNotOpen: () => t("globallist", "error_not_open", "That entry is no longer open."),
+    /** Switch the global list on first. */
+    errorNotOptedIn: () => t("globallist", "error_not_opted_in", "Switch the global list on first."),
+    /** Failed to save the global list settings */
+    errorSave: () => t("globallist", "error_save", "Failed to save the global list settings"),
+    /** Message links */
+    evidenceLinksLabel: () => t("globallist", "evidence_links_label", "Message links"),
+    /** One link per line */
+    evidenceLinksPlaceholder: () => t("globallist", "evidence_links_placeholder", "One link per line"),
+    /** Screenshots */
+    evidenceScreenshotsLabel: () => t("globallist", "evidence_screenshots_label", "Screenshots"),
+    /** No open reports */
+    openEmpty: () => t("globallist", "open_empty", "No open reports"),
+    /** Open reports */
+    openTitle: () => t("globallist", "open_title", "Open reports"),
+    /** Reviewer user ID */
+    ownerAddReviewerLabel: () => t("globallist", "owner_add_reviewer_label", "Reviewer user ID"),
+    /** Approve and remove entry */
+    ownerAppealApprove: () => t("globallist", "owner_appeal_approve", "Approve and remove entry"),
+    /** Reject appeal */
+    ownerAppealReject: () => t("globallist", "owner_appeal_reject", "Reject appeal"),
+    /** Appeal {id} */
+    ownerAppealTitle: (p: { id: P }) => t("globallist", "owner_appeal_title", "Appeal {id}", p),
+    /** Appeals */
+    ownerAppealsTitle: () => t("globallist", "owner_appeals_title", "Appeals"),
+    /** Decided {date} */
+    ownerDecided: (p: { date: P }) => t("globallist", "owner_decided", "Decided {date}", p),
+    /** Pending entries */
+    ownerEntriesTitle: () => t("globallist", "owner_entries_title", "Pending entries"),
+    /** List as */
+    ownerListAsLabel: () => t("globallist", "owner_list_as_label", "List as"),
+    /** No live entries */
+    ownerLiveEmpty: () => t("globallist", "owner_live_empty", "No live entries"),
+    /** Search by user ID */
+    ownerLiveSearch: () => t("globallist", "owner_live_search", "Search by user ID"),
+    /** Nothing to review */
+    ownerQueueEmpty: () => t("globallist", "owner_queue_empty", "Nothing to review"),
+    /** Remove {user} from the list so servers stop acting on this entry */
+    ownerRemoveMessage: (p: { user: P }) => t("globallist", "owner_remove_message", "Remove {user} from the list so servers stop acting on this entry", p),
+    /** Remove entry */
+    ownerRemoveTitle: () => t("globallist", "owner_remove_title", "Remove entry"),
+    /** Remove reviewer {user} */
+    ownerReviewerRemoveAria: (p: { user: P }) => t("globallist", "owner_reviewer_remove_aria", "Remove reviewer {user}", p),
+    /** No reviewers appointed */
+    ownerReviewersEmpty: () => t("globallist", "owner_reviewers_empty", "No reviewers appointed"),
+    /** Reviewers approve and reject with bot commands and only owners can change who they are */
+    ownerReviewersNote: () => t("globallist", "owner_reviewers_note", "Reviewers approve and reject with bot commands and only owners can change who they are"),
+    /** Cannot report */
+    ownerStandingBlocked: () => t("globallist", "owner_standing_blocked", "Cannot report"),
+    /** No server has reported yet */
+    ownerStandingEmpty: () => t("globallist", "owner_standing_empty", "No server has reported yet"),
+    /** Can report */
+    ownerStandingOk: () => t("globallist", "owner_standing_ok", "Can report"),
+    /** {approved} approved, {rejected} rejected */
+    ownerStandingRecord: (p: { approved: P; rejected: P }) => t("globallist", "owner_standing_record", "{approved} approved, {rejected} rejected", p),
+    /** Live list */
+    ownerTabLive: () => t("globallist", "owner_tab_live", "Live list"),
+    /** Review queue */
+    ownerTabQueue: () => t("globallist", "owner_tab_queue", "Review queue"),
+    /** Reviewers */
+    ownerTabReviewers: () => t("globallist", "owner_tab_reviewers", "Reviewers"),
+    /** Reporter standing */
+    ownerTabStanding: () => t("globallist", "owner_tab_standing", "Reporter standing"),
+    /** Share reports of harmful users and act on the approved ones */
+    pageSubtitle: () => t("globallist", "page_subtitle", "Share reports of harmful users and act on the approved ones"),
+    /** Reject entry */
+    reject: () => t("globallist", "reject", "Reject entry"),
+    /** Report a user */
+    reportButton: () => t("globallist", "report_button", "Report a user"),
+    /** What did they do? */
+    reportReasonPlaceholder: () => t("globallist", "report_reason_placeholder", "What did they do?"),
+    /** Report sent */
+    reportSent: () => t("globallist", "report_sent", "Report sent"),
+    /** Send report */
+    reportSubmit: () => t("globallist", "report_submit", "Send report"),
+    /** {count} reports */
+    reportsCount: (p: { count: P }) => t("globallist", "reports_count", "{count} reports", p),
+    /** 1 report */
+    reportsCountOne: () => t("globallist", "reports_count_one", "1 report"),
+    /** Open the review queue */
+    reviewLink: () => t("globallist", "review_link", "Open the review queue"),
+    /** You are not an appointed reviewer. */
+    reviewNotReviewer: () => t("globallist", "review_not_reviewer", "You are not an appointed reviewer."),
+    /** Reviewer note */
+    reviewNoteLabel: () => t("globallist", "review_note_label", "Reviewer note"),
+    /** The bot did not answer, so access could not be checked. */
+    reviewUnavailable: () => t("globallist", "review_unavailable", "The bot did not answer, so access could not be checked."),
+    /** Remove screenshot {number} */
+    screenshotRemoveAria: (p: { number: P }) => t("globallist", "screenshot_remove_aria", "Remove screenshot {number}", p),
+    /** This server can no longer report users because too many of its reports were rejected. */
+    standingBlocked: () => t("globallist", "standing_blocked", "This server can no longer report users because too many of its reports were rejected."),
+    /** {approved} approved and {rejected} rejected, with {used} of {cap} reports used today */
+    standingSummary: (p: { approved: P; cap: P; rejected: P; used: P }) => t("globallist", "standing_summary", "{approved} approved and {rejected} rejected, with {used} of {cap} reports used today", p),
+    /** {count} confirm */
+    voteConfirmCount: (p: { count: P }) => t("globallist", "vote_confirm_count", "{count} confirm", p),
+    /** Dispute */
+    voteDispute: () => t("globallist", "vote_dispute", "Dispute"),
+    /** {count} dispute */
+    voteDisputeCount: (p: { count: P }) => t("globallist", "vote_dispute_count", "{count} dispute", p),
+    /** Optional note */
+    voteNotePlaceholder: () => t("globallist", "vote_note_placeholder", "Optional note"),
+    /** Vote saved */
+    voteSaved: () => t("globallist", "vote_saved", "Vote saved"),
+    /** Server votes */
+    votesTitle: () => t("globallist", "votes_title", "Server votes"),
   },
   highlights: {
     /** Remove "{word}" from every member? */
@@ -22995,4 +23173,4 @@ export const m = {
 } as const;
 
 /** Module names that exist in the source locale, for loading other locales lazily later. */
-export const modules = ["_common","access","achievements","administration","administration-roles","afk","alerts","analytics","auditlog","automations","automod","birthday","brand","bridges","channel-access","channel-messages","chat-triggers","chatsaver","confessions","counting","currency","custom-bot","customvoice","dashboard","designs","embedbuilder","feature-requests","features","feeds","filter","forms","giveaways","highlights","home","import","invites","join-role-timeout","layout","legal","linkfix","liveboards","logging","me","messagestats","minecraft","moderation","monitoring","multigreets","music","owner","patreon","placeholders","plugin","polls","public","repeaters","reputation","role-menus","rolegreets","roles","rolestates","server-tools","serverstats","settings","shared","shortcuts","starboard","statchannels","statroles","statusroles","streams","suggestions","tickets","todo","translate","twitch","utility","votes","widgets","wiki","wiki-manage","wizard","wordoftheday","xp"] as const;
+export const modules = ["_common","access","achievements","administration","administration-roles","afk","alerts","analytics","auditlog","automations","automod","birthday","brand","bridges","channel-access","channel-messages","chat-triggers","chatsaver","confessions","counting","currency","custom-bot","customvoice","dashboard","designs","embedbuilder","feature-requests","features","feeds","filter","forms","giveaways","globallist","highlights","home","import","invites","join-role-timeout","layout","legal","linkfix","liveboards","logging","me","messagestats","minecraft","moderation","monitoring","multigreets","music","owner","patreon","placeholders","plugin","polls","public","repeaters","reputation","role-menus","rolegreets","roles","rolestates","server-tools","serverstats","settings","shared","shortcuts","starboard","statchannels","statroles","statusroles","streams","suggestions","tickets","todo","translate","twitch","utility","votes","widgets","wiki","wiki-manage","wizard","wordoftheday","xp"] as const;
