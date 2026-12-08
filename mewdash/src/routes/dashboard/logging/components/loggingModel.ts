@@ -6,6 +6,11 @@ export interface Named {
   name: string;
 }
 
+export interface SourceRoute {
+  sourceId: string;
+  logChannelId: string;
+}
+
 export type LogGroupId =
   | "messages"
   | "members"

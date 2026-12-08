@@ -6,6 +6,7 @@
   import { requestConfirmation } from "$lib/stores/confirmationStore";
   import DiscordSelector from "$lib/components/forms/DiscordSelector.svelte";
   import SettingField from "$lib/components/forms/SettingField.svelte";
+  import ToggleRow from "$lib/components/forms/ToggleRow.svelte";
   import MessageField from "$lib/components/plugin/MessageField.svelte";
   import PluginCard from "$lib/components/plugin/PluginCard.svelte";
   import type { DiscordUser } from "$lib/types/discord";
@@ -141,6 +142,9 @@
   <Button disabled={testing === "golive"} onclick={() => test("golive")}>
     {testing === "golive" ? m.common.sending() : m.twitch.eventsTestGolive()}
   </Button>
+  {#if config.form.goLiveChannelId}
+    <ToggleRow checked={config.form.notifyOffline} title={m.twitch.eventsNotifyOffline()} colors={$colorStore} onchange={(value) => config.set("notifyOffline", value)} />
+  {/if}
 </PluginCard>
 
 <PluginCard title={m.twitch.eventsTemplatesTitle()} alwaysOpen>

@@ -21,6 +21,7 @@ export interface TwitchOAuthStatusResponse {
   hasBotAccount: boolean;
   hasChannelAuthorization: boolean;
   useEventSub: boolean;
+  notifyOffline: boolean;
   botUsername: string | null;
   botDisplayName: string | null;
   channelUsername: string | null;
@@ -45,6 +46,7 @@ export interface TwitchConfigUpdateRequest {
   commandPrefix?: string | null;
   enabled?: boolean;
   useEventSub?: boolean;
+  notifyOffline?: boolean;
   language?: string | null;
   goLiveChannelId?: bigint | null;
   goLiveMessage?: string | null;
@@ -60,6 +62,7 @@ export interface TwitchConfigResponse {
   commandPrefix: string;
   enabled: boolean;
   useEventSub: boolean;
+  notifyOffline: boolean;
   language: string | null;
   goLiveChannelId: bigint | null;
   goLiveMessage: string | null;

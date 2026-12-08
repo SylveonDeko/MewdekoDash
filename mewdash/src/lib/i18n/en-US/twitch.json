@@ -34,6 +34,7 @@
   "events_golive_footer": "Leave empty for a default embed. Placeholders:",
   "events_golive_message": "Go-live message",
   "events_golive_preview_description": "Sent to the go-live channel when the connected streamer goes live",
+  "events_notify_offline": "Post when the stream ends",
   "events_oauth_notice": "Go-live notifications set here replace anything set for @{name} under Stream Alerts.",
   "events_raid_channel": "Raid Discord channel",
   "events_raid_message": "Raid message",

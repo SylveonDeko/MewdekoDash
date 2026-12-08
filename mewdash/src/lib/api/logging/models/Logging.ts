@@ -53,9 +53,15 @@ export type LogType =
 export interface LoggingConfigurationResponse {
   enabled: boolean;
   ignoredChannels: bigint[];
+  sourceRoutes: LogSourceRoute[];
   logTypes: Record<string, bigint | null>;
   ignorePrefixes: string[];
   ignoreBots: boolean;
+}
+
+export interface LogSourceRoute {
+  sourceId: bigint;
+  logChannelId: bigint;
 }
 
 export interface SetLogChannelRequest {

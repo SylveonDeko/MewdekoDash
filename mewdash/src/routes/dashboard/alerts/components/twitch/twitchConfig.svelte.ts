@@ -11,6 +11,7 @@ export type ConfigForm = {
   enabled: boolean;
   goLiveChannelId: string | null;
   goLiveMessage: string;
+  notifyOffline: boolean;
   subNotificationChannelId: string | null;
   subNotificationMessage: string;
   raidNotificationChannelId: string | null;
@@ -27,6 +28,7 @@ function emptyForm(): ConfigForm {
     enabled: true,
     goLiveChannelId: null,
     goLiveMessage: "",
+    notifyOffline: true,
     subNotificationChannelId: null,
     subNotificationMessage: "",
     raidNotificationChannelId: null,
@@ -51,6 +53,7 @@ export function createTwitchConfig(getGuildId: () => bigint, getAutoSave: () => 
       enabled,
       goLiveChannelId: next.goLiveChannelId?.toString() ?? null,
       goLiveMessage: next.goLiveMessage || "",
+      notifyOffline: next.notifyOffline ?? true,
       subNotificationChannelId: next.subNotificationChannelId?.toString() ?? null,
       subNotificationMessage: next.subNotificationMessage || "",
       raidNotificationChannelId: next.raidNotificationChannelId?.toString() ?? null,
@@ -68,6 +71,7 @@ export function createTwitchConfig(getGuildId: () => bigint, getAutoSave: () => 
       case "useEventSub": return { useEventSub: form.useEventSub };
       case "goLiveChannelId": return { goLiveChannelId: channel(form.goLiveChannelId) };
       case "goLiveMessage": return { goLiveMessage: form.goLiveMessage };
+      case "notifyOffline": return { notifyOffline: form.notifyOffline };
       case "subNotificationChannelId": return { subNotificationChannelId: channel(form.subNotificationChannelId) };
       case "raidNotificationChannelId": return { raidNotificationChannelId: channel(form.raidNotificationChannelId) };
       case "subNotificationMessage": return { subNotificationMessage: form.subNotificationMessage };

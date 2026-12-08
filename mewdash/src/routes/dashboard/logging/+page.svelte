@@ -14,10 +14,13 @@
   import PluginPage from "$lib/components/plugin/PluginPage.svelte";
   import GroupCard from "./components/GroupCard.svelte";
   import IgnoreCard from "./components/IgnoreCard.svelte";
+  import RouteCard from "./components/RouteCard.svelte";
   import SetupCard from "./components/SetupCard.svelte";
-  import { ALL_LOG_TYPES, errorText, LOG_GROUPS, type Named } from "./components/loggingModel";
+  import { ALL_LOG_TYPES, errorText, LOG_GROUPS, type Named, type SourceRoute } from "./components/loggingModel";
 
   let channels: Named[] = $state([]);
+  let sources: Named[] = $state([]);
+  let sourceRoutes: SourceRoute[] = $state([]);
   let routes: Record<string, string | null> = $state({});
   let ignored: string[] = $state([]);
   let ignoreBots = $state(true);
@@ -54,14 +57,32 @@
     for (const type of ALL_LOG_TYPES) next[type] = idOf(config.logTypes?.[type]);
     routes = next;
     ignored = (config.ignoredChannels ?? []).map(String);
+    sourceRoutes = (config.sourceRoutes ?? []).map(route => ({
+      sourceId: String(route.sourceId),
+      logChannelId: String(route.logChannelId)
+    }));
     ignoreBots = config.ignoreBots ?? true;
     prefixes = config.ignorePrefixes ?? [];
   }
 
+  async function loadChannels(id: bigint) {
+    const [text, voice, categories] = await Promise.all([
+      clientApi.getTextChannels(id),
+      clientApi.getVoiceChannels(id).catch(() => []),
+      clientApi.getCategories(id).catch(() => [])
+    ]);
+    channels = text;
+    const known = new Set<string>();
+    sources = [
+      ...categories.map(c => ({ id: String(c.id), name: m.logging.routeCategoryOption({ name: c.name }) })),
+      ...text.map(c => ({ id: String(c.id), name: c.name })),
+      ...voice.map(c => ({ id: String(c.id), name: c.name }))
+    ].filter(source => !known.has(source.id) && known.add(source.id));
+  }
+
   async function loadGuildData(id: bigint) {
     try {
-      const [loadedChannels] = await Promise.all([clientApi.getTextChannels(id), loadConfig(id)]);
-      channels = loadedChannels;
+      await Promise.all([loadChannels(id), loadConfig(id)]);
       loaded = true;
     } catch (err) {
       logger.error("Failed to load logging data:", err);
@@ -71,8 +92,25 @@
 
   async function reload() {
     if (!guildId) return;
-    const [loadedChannels] = await Promise.all([clientApi.getTextChannels(guildId), loadConfig(guildId)]);
-    channels = loadedChannels;
+    await Promise.all([loadChannels(guildId), loadConfig(guildId)]);
+  }
+
+  function setSourceRoutes(next: SourceRoute[]) {
+    const id = guildId;
+    if (!id) return;
+    const previous = sourceRoutes;
+    sourceRoutes = next;
+    void autoSave.now("sourceRoutes", async () => {
+      try {
+        await loggingApi.setSourceRoutes(
+          id,
+          next.map(route => ({ sourceId: BigInt(route.sourceId), logChannelId: BigInt(route.logChannelId) }))
+        );
+      } catch (err) {
+        if (guildId === id) sourceRoutes = previous;
+        throw err;
+      }
+    });
   }
 
   function setRoutes(types: readonly LogType[], channelId: string | null) {
@@ -219,6 +257,7 @@
           {#each LOG_GROUPS as group (group.id)}
             <GroupCard id={group.id} types={group.types} {routes} {channels} onset={setRoutes} />
           {/each}
+          <RouteCard {sources} {channels} routes={sourceRoutes} onroutes={setSourceRoutes} />
           <IgnoreCard
             {channels}
             {ignored}

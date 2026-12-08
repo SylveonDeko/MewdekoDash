@@ -13267,6 +13267,18 @@ export const m = {
     prefixPlaceholder: () => t("logging", "prefix_placeholder", "Prefix"),
     /** Remove prefix {prefix} */
     removePrefixAria: (p: { prefix: P }) => t("logging", "remove_prefix_aria", "Remove prefix {prefix}", p),
+    /** Add route */
+    routeAdd: () => t("logging", "route_add", "Add route"),
+    /** {name} (category) */
+    routeCategoryOption: (p: { name: P }) => t("logging", "route_category_option", "{name} (category)", p),
+    /** Logs about a channel or category go to the log channel picked here. */
+    routeHint: () => t("logging", "route_hint", "Logs about a channel or category go to the log channel picked here."),
+    /** Channel or category... */
+    routeSourcePlaceholder: () => t("logging", "route_source_placeholder", "Channel or category..."),
+    /** Log channel... */
+    routeTargetPlaceholder: () => t("logging", "route_target_placeholder", "Log channel..."),
+    /** Channel routes */
+    routeTitle: () => t("logging", "route_title", "Channel routes"),
     /** Create */
     setupConfirm: () => t("logging", "setup_confirm", "Create"),
     /** This creates a private Logs category and points every log type at it, replacing the cur... */
@@ -20681,6 +20693,8 @@ export const m = {
     eventsGoliveMessage: () => t("twitch", "events_golive_message", "Go-live message"),
     /** Sent to the go-live channel when the connected streamer goes live */
     eventsGolivePreviewDescription: () => t("twitch", "events_golive_preview_description", "Sent to the go-live channel when the connected streamer goes live"),
+    /** Post when the stream ends */
+    eventsNotifyOffline: () => t("twitch", "events_notify_offline", "Post when the stream ends"),
     /** Go-live notifications set here replace anything set for @{name} under Stream Alerts. */
     eventsOauthNotice: (p: { name: P }) => t("twitch", "events_oauth_notice", "Go-live notifications set here replace anything set for @{name} under Stream Alerts.", p),
     /** Raid Discord channel */
