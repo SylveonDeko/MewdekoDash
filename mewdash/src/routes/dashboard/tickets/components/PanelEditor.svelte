@@ -360,7 +360,6 @@
     {/if}
 
     <div class="lg:col-span-2 space-y-2">
-      <h4 class="text-sm font-medium" style="color: {$colorStore.text}">{m.common.message()}</h4>
       <MessageField
         value={panel.embedJson}
         previewTitle={m.tickets.panelMessageTitle()}

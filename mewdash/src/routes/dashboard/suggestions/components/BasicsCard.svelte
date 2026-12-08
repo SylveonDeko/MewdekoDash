@@ -65,7 +65,6 @@
   </div>
 
   <div class="space-y-2">
-    <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.suggestions.messageSuggestionTitle()}</span>
     <MessageField
       value={cfg.suggestionMessage}
       previewTitle={m.suggestions.messageSuggestionTitle()}

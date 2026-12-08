@@ -47,6 +47,7 @@
     <MessageField
       value={text}
       previewTitle={m.common.quoteText()}
+      hideTitle
       user={$userStore}
       onchange={(next) => (text = next)}
     />

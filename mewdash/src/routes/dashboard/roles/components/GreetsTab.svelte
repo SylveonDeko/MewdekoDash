@@ -370,7 +370,6 @@
     size="lg"
   >
     <div>
-      <span class="block text-sm font-medium mb-1" style="color: {$colorStore.text}">{m.common.greetingMessage()}</span>
       <MessageField
         value={greet.message}
         onchange={(value) => saveGreetMessage(greet.id, value)}

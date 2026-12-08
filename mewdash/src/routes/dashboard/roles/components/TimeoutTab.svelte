@@ -409,7 +409,6 @@
     <PluginCard title={m.common.messages()} alwaysOpen>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <span class={labelClass} style="color: {$colorStore.text}">{m.joinRoleTimeout.warnMessageLabel()}</span>
           <MessageField
             value={form.warnMessage}
             previewTitle={m.joinRoleTimeout.warnMessageLabel()}
@@ -425,7 +424,6 @@
           />
         </div>
         <div>
-          <span class={labelClass} style="color: {$colorStore.text}">{m.joinRoleTimeout.actionMessageLabel()}</span>
           <MessageField
             value={form.actionMessage}
             previewTitle={m.joinRoleTimeout.actionMessageLabel()}

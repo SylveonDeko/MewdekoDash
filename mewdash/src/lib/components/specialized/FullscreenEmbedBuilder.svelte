@@ -31,6 +31,7 @@
     // Preview settings
     previewTitle?: string;
     previewDescription?: string;
+    hideTitle?: boolean;
     // Customization options
     allowMultipleEmbeds?: boolean;
     maxEmbeds?: number;
@@ -133,6 +134,7 @@
     value = $bindable({}),
     previewTitle = m.common.embedBuilder(),
     previewDescription = m.embedbuilder.componentsClickToEdit(),
+    hideTitle = false,
     allowMultipleEmbeds = true,
     maxEmbeds = 10,
     allowComponents = true,
@@ -1284,6 +1286,7 @@
 <button
   {id}
   aria-labelledby={ariaLabelledby}
+  aria-label={hideTitle && !ariaLabelledby ? previewTitle : undefined}
   class="w-full text-left cursor-pointer"
   onclick={open}
   type="button"
@@ -1294,12 +1297,16 @@
     </div>
 
     <div class="flex-1 min-w-0">
-      <h3 class="text-base font-semibold mb-1" style="color: {$colorStore.text};">
-        {previewTitle}
-      </h3>
-      <p class="text-sm mb-3" style="color: {$colorStore.muted};">
-        {previewDescription}
-      </p>
+      {#if !hideTitle}
+        <h3 class="text-base font-semibold mb-2" style="color: {$colorStore.text};">
+          {previewTitle}
+        </h3>
+      {/if}
+      {#if hasContent || previewDescription !== m.embedbuilder.componentsClickToEdit()}
+        <p class="text-sm mb-3" style="color: {$colorStore.muted};">
+          {previewDescription}
+        </p>
+      {/if}
 
       {#if hasContent}
         <!-- Mini preview using PreviewCard -->

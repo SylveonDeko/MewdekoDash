@@ -269,7 +269,6 @@
 </PluginCard>
 
 <PluginCard title={m.common.messages()} alwaysOpen>
-  <p class="text-sm font-medium" style="color: {$colorStore.text}">{m.alerts.streamsDefaultMessage()}</p>
   <MessageField
     value={globalMessage}
     previewTitle={m.alerts.streamsDefaultMessage()}
@@ -285,7 +284,6 @@
   {@const stream = open}
   {#key stream.id}
     <Sheet title={m.alerts.streamsMessagesTitle({ name: stream.username })} onclose={close}>
-      <p class="text-sm font-medium" style="color: {$colorStore.text}">{m.alerts.streamsMessageOnline()}</p>
       <MessageField
         value={stream.onlineMessage}
         previewTitle={m.alerts.streamsMessageOnline()}
@@ -294,7 +292,6 @@
         {placeholders}
         onchange={(message) => changeStreamMessage(stream, "online", message)}
       />
-      <p class="text-sm font-medium" style="color: {$colorStore.text}">{m.alerts.streamsMessageOffline()}</p>
       <MessageField
         value={stream.offlineMessage}
         previewTitle={m.alerts.streamsMessageOffline()}

@@ -255,6 +255,7 @@
     <MessageField
       value={form.message}
       previewTitle={m.channelMessages.repeaterPreviewTitle()}
+      hideTitle
       icon="fa-clock"
       {user}
       onchange={(message) => set({ message }, true)}

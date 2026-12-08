@@ -127,7 +127,6 @@
   {/if}
 
   <div class="space-y-2">
-    <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.chatTriggers.responseLabel()}</span>
     <MessageField
       value={typeof trigger.response === "string" ? trigger.response : ""}
       previewTitle={m.chatTriggers.responsePreviewTitle()}

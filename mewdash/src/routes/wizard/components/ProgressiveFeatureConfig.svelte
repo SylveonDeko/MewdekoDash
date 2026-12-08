@@ -132,7 +132,6 @@ Each feature gets multiple screens for deeper configuration
           <FullscreenEmbedBuilder
             bind:value={config.message}
             previewTitle={featureName}
-            previewDescription={currentStepData.description}
             icon="fa-comment"
             allowContent={true}
             allowMultipleEmbeds={true}

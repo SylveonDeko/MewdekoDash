@@ -321,6 +321,7 @@
       <MessageField
         value={draft.notifyMessage}
         previewTitle={m.common.message()}
+        hideTitle
         icon="fa-trophy"
         user={$userStore}
         placeholder="%user% %action% %role%"

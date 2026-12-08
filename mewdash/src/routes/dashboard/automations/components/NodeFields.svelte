@@ -92,7 +92,6 @@
     {@const text = label(`field${field.name[0].toUpperCase()}${field.name.slice(1)}`, field.name)}
     {#if messagePair && field.name === "text"}
       <div class="min-w-0">
-        <p class="text-sm font-medium mb-1" style="color: {$colorStore.text}">{label("fieldMessage", text)}</p>
         <MessageField
           value={readMessage(node)}
           previewTitle={label("fieldMessage", text)}

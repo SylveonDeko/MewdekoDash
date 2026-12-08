@@ -3587,9 +3587,6 @@ Multi-Channel Intelligence, Bulk Configuration, and Three-State Feature Selectio
                       </div>
 
                       <div>
-                        <span class="block text-sm font-medium mb-2" style="color: {$colorStore.text};">
-                          {m.common.message()}
-                        </span>
                         <MessageField
                           value={config.message}
                           previewTitle={m.common.message()}
@@ -3639,9 +3636,6 @@ Multi-Channel Intelligence, Bulk Configuration, and Three-State Feature Selectio
                       </div>
 
                       <div>
-                        <span class="block text-sm font-medium mb-2" style="color: {$colorStore.text};">
-                          {m.wizard.configVotesMessage()}
-                        </span>
                         <MessageField
                           value={config.message}
                           previewTitle={m.wizard.configVotesMessage()}
@@ -3768,9 +3762,6 @@ Multi-Channel Intelligence, Bulk Configuration, and Three-State Feature Selectio
                       </div>
 
                       <div>
-                        <span class="block text-sm font-medium mb-2" style="color: {$colorStore.text};">
-                          {m.wizard.configAfkMessage()}
-                        </span>
                         <MessageField
                           value={config.customMessage}
                           previewTitle={m.wizard.configAfkMessage()}

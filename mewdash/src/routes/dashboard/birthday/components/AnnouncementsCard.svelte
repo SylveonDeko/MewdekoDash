@@ -67,7 +67,6 @@
   </div>
 
   <div class="space-y-2">
-    <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.features.wizardBirthdayStepMessageTitle()}</span>
     <MessageField
       value={form.message}
       previewTitle={m.features.wizardBirthdayStepMessageTitle()}
@@ -81,7 +80,6 @@
 
   {#if form.yearRule !== 0}
     <div class="space-y-2">
-      <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.birthday.ageMessageTitle()}</span>
       <MessageField
         value={form.ageMessage}
         previewTitle={m.birthday.ageMessageTitle()}

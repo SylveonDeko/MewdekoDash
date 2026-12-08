@@ -130,7 +130,6 @@
       onchange={(detail) => config.set("goLiveChannelId", typeof detail.selected === "string" ? detail.selected : null)}
     />
   </div>
-  <p class="text-sm font-medium" style="color: {$colorStore.text}">{m.twitch.eventsGoliveMessage()}</p>
   <MessageField
     value={config.form.goLiveMessage}
     previewTitle={m.twitch.eventsGoliveMessage()}
@@ -142,9 +141,7 @@
   <Button disabled={testing === "golive"} onclick={() => test("golive")}>
     {testing === "golive" ? m.common.sending() : m.twitch.eventsTestGolive()}
   </Button>
-  {#if config.form.goLiveChannelId}
-    <ToggleRow checked={config.form.notifyOffline} title={m.twitch.eventsNotifyOffline()} colors={$colorStore} onchange={(value) => config.set("notifyOffline", value)} />
-  {/if}
+  <ToggleRow checked={config.form.notifyOffline} title={m.twitch.eventsNotifyOffline()} colors={$colorStore} onchange={(value) => config.set("notifyOffline", value)} />
 </PluginCard>
 
 <PluginCard title={m.twitch.eventsTemplatesTitle()} alwaysOpen>

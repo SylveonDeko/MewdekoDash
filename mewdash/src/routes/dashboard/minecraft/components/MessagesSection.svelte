@@ -96,13 +96,13 @@
 
 <PluginCard title={m.minecraft.sectionStatusMessages()} alwaysOpen>
   <SettingField label={m.minecraft.fieldWatchEmbed()} id="mc-watch-embed">
-    <MessageField value={watchEmbed} previewTitle={m.minecraft.previewStatusTitle()} icon="fa-server" {user} placeholder={m.minecraft.placeholderWatchEmbed()} placeholders={base} onchange={changeWatch} />
+    <MessageField value={watchEmbed} previewTitle={m.minecraft.previewStatusTitle()} hideTitle icon="fa-server" {user} placeholder={m.minecraft.placeholderWatchEmbed()} placeholders={base} onchange={changeWatch} />
   </SettingField>
   <SettingField label={m.minecraft.fieldOnlineAlert()} id="mc-online-message">
-    <MessageField value={onlineMessage} previewTitle={m.minecraft.previewOnlineTitle()} icon="fa-circle-check" {user} placeholder={m.minecraft.placeholderOnlineAlert()} placeholders={base} onchange={changeOnline} />
+    <MessageField value={onlineMessage} previewTitle={m.minecraft.previewOnlineTitle()} hideTitle icon="fa-circle-check" {user} placeholder={m.minecraft.placeholderOnlineAlert()} placeholders={base} onchange={changeOnline} />
   </SettingField>
   <SettingField label={m.minecraft.fieldOfflineAlert()} id="mc-offline-message">
-    <MessageField value={offlineMessage} previewTitle={m.minecraft.previewOfflineTitle()} icon="fa-circle-exclamation" {user} placeholder={m.minecraft.placeholderOfflineAlert()} placeholders={base} onchange={changeOffline} />
+    <MessageField value={offlineMessage} previewTitle={m.minecraft.previewOfflineTitle()} hideTitle icon="fa-circle-exclamation" {user} placeholder={m.minecraft.placeholderOfflineAlert()} placeholders={base} onchange={changeOffline} />
   </SettingField>
 </PluginCard>
 
@@ -112,6 +112,7 @@
       <MessageField
         value={templates[event.part]}
         previewTitle={event.title}
+        hideTitle
         icon={event.icon}
         {user}
         placeholder={event.placeholder}

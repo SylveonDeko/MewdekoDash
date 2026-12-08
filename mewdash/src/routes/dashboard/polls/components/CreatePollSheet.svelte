@@ -210,7 +210,6 @@
 
   <div class="space-y-4 lg:col-span-2">
   <div class="space-y-2">
-    <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.polls.createResultsMessage()}</span>
     <MessageField value={draft.resultsMessage} previewTitle={m.polls.createResultsMessage()} icon="fa-chart-simple" {user} {placeholders} onchange={(message) => (draft.resultsMessage = message)} />
   </div>
 

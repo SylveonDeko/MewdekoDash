@@ -215,6 +215,7 @@
         value={values.message}
         card={{ guildId, target: "afk", ownerId: 0, autoSave, onerror: (message) => notify(message, "error") }}
         previewTitle={m.afk.customPreviewTitle()}
+        hideTitle
         icon="fa-moon"
         {user}
         {placeholders}

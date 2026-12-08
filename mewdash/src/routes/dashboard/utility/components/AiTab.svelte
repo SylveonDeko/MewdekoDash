@@ -317,7 +317,6 @@
     </SettingField>
 
     <div class="space-y-2">
-      <span class="block text-sm font-medium" style="color: {$colorStore.text}">{m.utility.aiCustomEmbed()}</span>
       <MessageField
         value={form.customEmbed}
         previewTitle={m.utility.aiCustomEmbed()}

@@ -271,6 +271,7 @@
     <MessageField
       value={message}
       previewTitle={m.achievements.announcementsMessageTitle()}
+      hideTitle
       icon="fa-crown"
       user={user ?? null}
       {placeholders}

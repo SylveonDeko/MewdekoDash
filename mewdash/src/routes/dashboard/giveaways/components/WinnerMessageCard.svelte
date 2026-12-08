@@ -27,6 +27,7 @@
   <MessageField
     value={settings.endMessage}
     previewTitle={m.giveaways.cardWinnerMessage()}
+    hideTitle
     icon="fa-gift"
     {user}
     {placeholders}

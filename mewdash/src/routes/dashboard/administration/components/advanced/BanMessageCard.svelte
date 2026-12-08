@@ -49,6 +49,7 @@
     <MessageField
       value={message}
       previewTitle={m.administration.advancedBanMessageTitle()}
+      hideTitle
       icon="fa-comment"
       {user}
       placeholder={m.administration.advancedBanMessagePlaceholder()}

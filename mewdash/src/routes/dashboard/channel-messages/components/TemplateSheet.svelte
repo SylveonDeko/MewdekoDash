@@ -110,6 +110,7 @@
     <MessageField
       value={content}
       previewTitle={m.channelMessages.templatePreviewTitle()}
+      hideTitle
       icon="fa-thumbtack"
       {user}
       onchange={(next) => (content = next)}

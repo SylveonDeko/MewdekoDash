@@ -135,6 +135,7 @@
     <MessageField
       value={draft.content}
       previewTitle={m.channelMessages.stickyPreviewTitle()}
+      hideTitle
       icon="fa-thumbtack"
       {user}
       placeholder={preview(draft.content)}

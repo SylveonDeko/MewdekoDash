@@ -339,7 +339,6 @@
     <PluginCard title={m.common.messages()} alwaysOpen>
       <div class="space-y-4">
         <div class="space-y-2">
-          <h4 class="text-sm font-medium" style="color: {$colorStore.text}">{m.counting.successMessageLabel()}</h4>
           <MessageField
             value={settings.successMessage}
             previewTitle={m.counting.successMessageLabel()}
@@ -350,7 +349,6 @@
           />
         </div>
         <div class="space-y-2">
-          <h4 class="text-sm font-medium" style="color: {$colorStore.text}">{m.counting.failureMessageLabel()}</h4>
           <MessageField
             value={settings.failureMessage}
             previewTitle={m.counting.failureMessageLabel()}
@@ -361,7 +359,6 @@
           />
         </div>
         <div class="space-y-2">
-          <h4 class="text-sm font-medium" style="color: {$colorStore.text}">{m.counting.milestoneMessageLabel()}</h4>
           <MessageField
             value={settings.milestoneMessage}
             previewTitle={m.counting.milestoneMessageLabel()}

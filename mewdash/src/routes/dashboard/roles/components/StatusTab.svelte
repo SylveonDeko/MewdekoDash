@@ -372,7 +372,6 @@
       </div>
 
       <div class="min-w-0 lg:col-span-2">
-        <span class="block text-sm font-medium mb-1" style="color: {$colorStore.text}">{m.statusroles.pageEditMessage()}</span>
         <MessageField
           value={editing.statusEmbed}
           previewTitle={m.statusroles.pageEditPreviewTitle()}

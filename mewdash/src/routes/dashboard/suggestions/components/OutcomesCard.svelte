@@ -57,6 +57,7 @@
       <MessageField
         value={cfg[outcome.message]}
         previewTitle={outcome.title}
+        hideTitle
         icon={outcome.icon}
         {user}
         {placeholders}

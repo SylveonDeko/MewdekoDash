@@ -191,6 +191,7 @@
   <MessageField
     value={form.messageTemplate}
     previewTitle={m.features.wordofthedayName()}
+    hideTitle
     icon="fa-book-open"
     {user}
     {placeholders}

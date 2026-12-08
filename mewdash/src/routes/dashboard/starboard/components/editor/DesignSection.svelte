@@ -91,6 +91,7 @@
     <MessageField
       value={starboard.postDesign}
       previewTitle={m.starboard.designPreviewTitle()}
+      hideTitle
       icon="fa-star"
       {user}
       placeholders={placeholderList}

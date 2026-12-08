@@ -26,6 +26,8 @@
     /** Called with the new stored string after each edit. */
     onchange: (message: string) => void;
     previewTitle: string;
+    /** Set when a card title or field label above already names the message. */
+    hideTitle?: boolean;
     icon?: string;
     user?: DiscordUser | null;
     placeholder?: string;
@@ -38,6 +40,7 @@
     value,
     onchange,
     previewTitle,
+    hideTitle = false,
     icon = "fa-comment",
     user = null,
     placeholder = m.plugin.messagePlaceholder(),
@@ -60,6 +63,7 @@
   {previewCard}
   value={toBuilderValue(value)}
   {previewTitle}
+  {hideTitle}
   {icon}
   allowContent={true}
   allowMultipleEmbeds={true}
