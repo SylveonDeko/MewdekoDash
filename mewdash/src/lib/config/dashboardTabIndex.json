@@ -475,6 +475,30 @@
       }
     ]
   },
+  "/owner/global-list": {
+    "tabs": [
+      {
+        "id": "queue",
+        "label": "Review queue",
+        "icon": "fa-clipboard"
+      },
+      {
+        "id": "live",
+        "label": "Live list",
+        "icon": "fa-user-xmark"
+      },
+      {
+        "id": "reviewers",
+        "label": "Reviewers",
+        "icon": "fa-user"
+      },
+      {
+        "id": "standing",
+        "label": "Reporter standing",
+        "icon": "fa-flag"
+      }
+    ]
+  },
   "/owner/leave-feedback": {
     "tabs": [
       {
