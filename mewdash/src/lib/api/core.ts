@@ -77,7 +77,7 @@ export async function apiRequest<T>(
       ...(instance ? { "X-Instance-Port": instance.port.toString() } : {}),
       ...headers,
     },
-    body: body ? JSONbig.stringify(body) : null,
+    body: body === undefined || body === null ? null : JSONbig.stringify(body),
   });
 
   const responseText = await response.text();

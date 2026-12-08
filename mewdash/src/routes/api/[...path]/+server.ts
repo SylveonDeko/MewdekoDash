@@ -337,7 +337,7 @@ export const PATCH: RequestHandler = async ({ request, params, locals }) => {
     finalUrl,
     "PATCH",
     botHeaders(resolved, true),
-    body ? JSONbig.stringify(body) : undefined,
+    body === undefined || body === null ? undefined : JSONbig.stringify(body),
   );
 };
 
@@ -357,6 +357,6 @@ export const DELETE: RequestHandler = async ({ request, params, locals }) => {
     finalUrl,
     "DELETE",
     botHeaders(resolved, true),
-    body ? JSONbig.stringify(body) : undefined,
+    body === undefined || body === null ? undefined : JSONbig.stringify(body),
   );
 };
