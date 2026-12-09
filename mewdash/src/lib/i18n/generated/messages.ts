@@ -21131,6 +21131,8 @@ export const m = {
     autopublishRemoveUserFailed: () => t("utility", "autopublish_remove_user_failed", "Failed to remove user"),
     /** Failed to remove word */
     autopublishRemoveWordFailed: () => t("utility", "autopublish_remove_word_failed", "Failed to remove word"),
+    /** What it can look up */
+    aiLookups: () => t("utility", "ai_lookups", "What it can look up"),
     /** Skip messages from these users */
     autopublishSkipUsers: () => t("utility", "autopublish_skip_users", "Skip messages from these users"),
     /** Skip messages containing these words */
@@ -21151,10 +21153,20 @@ export const m = {
     nsfwCardTitle: (p: { count: P }) => t("utility", "nsfw_card_title", "Blocked NSFW tags ({count})", p),
     /** No tags blocked. */
     nsfwEmpty: () => t("utility", "nsfw_empty", "No tags blocked."),
+    /** Channels it can search */
+    aiSearchChannels: () => t("utility", "ai_search_channels", "Channels it can search"),
+    /** Members only get results from channels they can see. */
+    aiSearchChannelsHint: () => t("utility", "ai_search_channels_hint", "Members only get results from channels they can see."),
+    /** Sites it can read */
+    aiSites: () => t("utility", "ai_sites", "Sites it can read"),
+    /** One per line, like docs.example.com */
+    aiSitesHint: () => t("utility", "ai_sites_hint", "One per line, like docs.example.com"),
     /** Failed to load blocked tags */
     nsfwLoadFailed: () => t("utility", "nsfw_load_failed", "Failed to load blocked tags"),
     /** Tag to block */
     nsfwTagAria: () => t("utility", "nsfw_tag_aria", "Tag to block"),
+    /** Staff copy of each chat */
+    aiTranscriptChannel: () => t("utility", "ai_transcript_channel", "Staff copy of each chat"),
     /** Tag to block, e.g. gore */
     nsfwTagPlaceholder: () => t("utility", "nsfw_tag_placeholder", "Tag to block, e.g. gore"),
     /** Unblock {tag} */

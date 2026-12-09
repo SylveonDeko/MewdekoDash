@@ -80,6 +80,9 @@ export interface AiConfigResponse {
   systemPrompt: string | null;
   webSearchEnabled: boolean;
   hideWebSearchMessages: boolean;
+  searchChannelIds: bigint[];
+  knowledgeSites: string[];
+  transcriptChannelId: bigint;
   hasApiKey: boolean;
   apiKeyHint: string | null;
   customEmbed: string | null;
@@ -99,6 +102,9 @@ export interface AiConfigRequest {
   clearApiKey?: boolean | null;
   customEmbed?: string | null;
   webhookUrl?: string | null;
+  searchChannelIds?: bigint[] | null;
+  knowledgeSites?: string[] | null;
+  transcriptChannelId?: bigint | null;
 }
 
 export interface AiModel {

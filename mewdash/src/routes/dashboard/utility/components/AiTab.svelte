@@ -22,7 +22,14 @@
 
   let { guildId, channels, autoSave, user = null, onerror }: Props = $props();
 
-  type Field = "enabled" | "channelId" | "provider" | "webSearchEnabled" | "hideWebSearchMessages";
+  type Field =
+    | "enabled"
+    | "channelId"
+    | "provider"
+    | "webSearchEnabled"
+    | "hideWebSearchMessages"
+    | "searchChannelIds"
+    | "transcriptChannelId";
 
   let ai: AiConfigResponse | null = $state(null);
   let form = $state({
@@ -33,6 +40,9 @@
     systemPrompt: "",
     webSearchEnabled: false,
     hideWebSearchMessages: true,
+    searchChannelIds: [] as string[],
+    knowledgeSites: "",
+    transcriptChannelId: null as string | null,
     apiKey: "",
     webhookUrl: "",
     customEmbed: ""
@@ -66,6 +76,12 @@
         systemPrompt: loaded.systemPrompt ?? "",
         webSearchEnabled: loaded.webSearchEnabled,
         hideWebSearchMessages: loaded.hideWebSearchMessages,
+        searchChannelIds: loaded.searchChannelIds.map((id) => id.toString()),
+        knowledgeSites: loaded.knowledgeSites.join("\n"),
+        transcriptChannelId:
+          loaded.transcriptChannelId && loaded.transcriptChannelId.toString() !== "0"
+            ? loaded.transcriptChannelId.toString()
+            : null,
         apiKey: "",
         webhookUrl: "",
         customEmbed: loaded.customEmbed ?? ""
@@ -90,6 +106,12 @@
       systemPrompt: form.systemPrompt,
       webSearchEnabled: form.webSearchEnabled,
       hideWebSearchMessages: form.hideWebSearchMessages,
+      searchChannelIds: form.searchChannelIds.map((id) => BigInt(id)),
+      knowledgeSites: form.knowledgeSites
+        .split("\n")
+        .map((site) => site.trim())
+        .filter(Boolean),
+      transcriptChannelId: form.transcriptChannelId ? BigInt(form.transcriptChannelId) : 0n,
       apiKey: sentKey.trim() || null,
       webhookUrl: sentWebhook.trim() || null,
       customEmbed: embedChanged ? sentEmbed || "-" : null
@@ -280,21 +302,62 @@
       ></textarea>
     </SettingField>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <ToggleRow
-        checked={form.webSearchEnabled}
-        title={m.utility.aiWebSearch()}
-        colors={$colorStore}
-        onchange={(value) => saveNow("webSearchEnabled", value)}
+    <SettingField label={m.utility.aiTranscriptChannel()} id="ai-transcript">
+      <DiscordSelector
+        type="channel"
+        options={channels}
+        selected={form.transcriptChannelId}
+        placeholder={m.common.noChannel()}
+        id="ai-transcript"
+        ariaLabel={m.utility.aiTranscriptChannel()}
+        onchange={({ selected }) => saveNow("transcriptChannelId", typeof selected === "string" ? selected : null)}
       />
-      <ToggleRow
-        checked={form.hideWebSearchMessages}
-        title={m.utility.aiHideWebSearch()}
-        colors={$colorStore}
-        onchange={(value) => saveNow("hideWebSearchMessages", value)}
-      />
-    </div>
+    </SettingField>
   </PluginCard>
+
+  {#if form.provider === AiProvider.Claude.toString()}
+    <PluginCard title={m.utility.aiLookups()} alwaysOpen>
+      <SettingField label={m.utility.aiSearchChannels()} hint={m.utility.aiSearchChannelsHint()} id="ai-search-channels">
+        <DiscordSelector
+          type="channel"
+          multiple={true}
+          options={channels}
+          selected={form.searchChannelIds}
+          id="ai-search-channels"
+          ariaLabel={m.utility.aiSearchChannels()}
+          onchange={({ selected }) => saveNow("searchChannelIds", Array.isArray(selected) ? selected : [])}
+        />
+      </SettingField>
+
+      <SettingField label={m.utility.aiSites()} hint={m.utility.aiSitesHint()} id="ai-sites">
+        <textarea
+          id="ai-sites"
+          rows="3"
+          bind:value={form.knowledgeSites}
+          oninput={saveLater}
+          class="w-full p-3 rounded-lg border focus:ring-2 resize-y min-h-[50px]"
+          style={inputStyle}
+        ></textarea>
+      </SettingField>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <ToggleRow
+          checked={form.webSearchEnabled}
+          title={m.utility.aiWebSearch()}
+          colors={$colorStore}
+          onchange={(value) => saveNow("webSearchEnabled", value)}
+        />
+        {#if form.webSearchEnabled || form.searchChannelIds.length > 0 || form.knowledgeSites.trim()}
+          <ToggleRow
+            checked={form.hideWebSearchMessages}
+            title={m.utility.aiHideWebSearch()}
+            colors={$colorStore}
+            onchange={(value) => saveNow("hideWebSearchMessages", value)}
+          />
+        {/if}
+      </div>
+    </PluginCard>
+  {/if}
 
   <PluginCard title={m.utility.aiReplyStyle()} alwaysOpen>
     <SettingField label={ai?.hasWebhook ? m.utility.aiWebhookSet() : m.common.webhookUrlOptional()} id="ai-webhook">

@@ -66,7 +66,9 @@ The assistant answers every message posted in one chosen channel, keeping the la
 | Webhook | `aiwebhook [name] [avatarUrl]` | Post replies through a webhook with a custom name and avatar |
 | Custom embed | `aicustomembed [template]` | Wrap replies in an embed; `%airesponse%` marks where the answer goes |
 
-`aiconfig` shows the current configuration. The **AI assistant** tab has two cards. The first has the card switch (it needs a channel first), **Channel**, **Provider** (OpenAI, Claude (Anthropic) or Groq), **API key**, **Model**, **System prompt**, **Allow web search** and **Hide "searching the web" notices**. A token count appears once the assistant has been used. Once a key is stored the field shows a hint of it, and **Remove key** deletes it, after which the assistant stops responding until a new key is set. **Fetch models** loads the provider's model list into the **Model** dropdown and needs a saved key. Until then **Model** is a text field for a model id.
+`aiconfig` shows the current configuration. The **AI assistant** tab has up to three cards. The first has the card switch (it needs a channel first), **Channel**, **Provider** (OpenAI, Claude (Anthropic) or Groq), **API key**, **Model**, **System prompt** and **Staff copy of each chat**, a channel that receives every question with its answer and what the assistant looked up. A token count appears once the assistant has been used. Once a key is stored the field shows a hint of it, and **Remove key** deletes it, after which the assistant stops responding until a new key is set. **Fetch models** loads the provider's model list into the **Model** dropdown and needs a saved key. Until then **Model** is a text field for a model id.
+
+With Claude as the provider, a **What it can look up** card appears. **Channels it can search** lets the assistant search past messages in the channels you pick, and a member only gets results from channels they can see. **Sites it can read** takes one site per line, such as your wiki, and the assistant reads pages on those sites only. **Allow web search** and **Hide "searching the web" notices** are here too. Every lookup adds tokens to your bill.
 
 The **Replies** card has a **Webhook URL (optional)** field with a **Remove** button once one is set, and a **Reply embed** editor where `%airesponse%` marks the answer. Changes save as you make them.
 
@@ -131,6 +133,9 @@ The dashboard page is split into tabs: **Aliases**, **Quotes**, **Auto publish**
 | Stream title keyword | any stream | Only streams whose title contains this text count |
 | Assistant switch | off | Whether the AI channel responds |
 | Channel, Provider, Model, API key, System prompt | none, provider OpenAI | AI configuration |
+| Staff copy of each chat | none | Channel that receives each question and answer |
+| Channels it can search | none | Channels whose past messages the assistant can search (Claude only) |
+| Sites it can read | none | Sites whose pages the assistant can read (Claude only) |
 | Allow web search | off | Web search for the model |
 | Hide "searching the web" notices | on | Suppress the model's web search status messages |
 | Webhook URL (optional) and Reply embed | none | How replies are posted |
