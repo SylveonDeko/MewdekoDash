@@ -129,7 +129,7 @@ Wiadomości bye, boost i powitania w DM nie są na tej stronie. Ustaw je komenda
 
 ## Komendy
 
-Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Komendy multi powitań są też dostępne jako `/multigreets add`, `/multigreets remove` i tak dalej.
+Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Komendy multi powitań są też dostępne jako `/greet multi add`, `/greet multi remove` i tak dalej.
 
 | Komenda | Aliasy | Wymaga | Cel |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Komen
 
 - `multigreetdelete` wymaga od bota uprawnienia Zarządzanie wiadomościami, a `multigreetwebhook` i `leavehook` wymagają Zarządzania webhookami.
 - Numery powitań to pozycje na liście, więc usunięcie jednego przesuwa numery wszystkich po nim. Uruchom `multigreetlist` przed edycją.
-- Opcja `off` w `multigreettype`, `/multigreets type` i przycisk **Wyłączone** w panelu ustawiają ten sam typ powitań, więc każda z nich wyłącza system bez usuwania Twoich powitań.
+- Opcja `off` w `multigreettype`, `/greet multi type` i przycisk **Wyłączone** w panelu ustawiają ten sam typ powitań, więc każda z nich wyłącza system bez usuwania Twoich powitań.
 - Placeholdery zaproszeń czekają do pięciu sekund na przypisanie dołączenia, zanim powitanie zostanie wysłane, więc zapraszający jest poprawny nawet gdy dołącza kilka osób naraz.
 - Powitanie w DM działa tylko wtedy, gdy członek zezwala na DM od członków serwera. Nieudane DM-y są ignorowane.
 - Powitania ról to osobna funkcja, która uruchamia się po nadaniu roli, a nie przy dołączeniu.

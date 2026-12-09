@@ -112,7 +112,7 @@ Führe diese mit dem Präfix deines Servers aus (`.`, sofern du es nicht geände
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrator | Rollen aus dem gespeicherten Zustand eines Mitglieds entfernen |
 | `deleteuserrolestate @user` | `dur` | Administrator | Den gespeicherten Zustand eines Mitglieds vergessen |
 
-Die Slash-Entsprechungen liegen unter `/rolestates`.
+Die Slash-Entsprechungen liegen unter `/roles states`.
 
 ## Tipps und Fallstricke
 

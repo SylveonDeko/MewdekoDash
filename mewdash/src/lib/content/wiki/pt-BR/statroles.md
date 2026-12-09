@@ -59,7 +59,7 @@ A aba **Criar / Editar** é o formulário para tudo o que está acima.
 
 ## Comandos
 
-Execute estes comandos com o prefixo do seu servidor (`.`, a não ser que você tenha alterado). Todo comando também existe sob `/statrole`.
+Execute estes comandos com o prefixo do seu servidor (`.`, a não ser que você tenha alterado). Todo comando também existe sob `/roles stat`.
 
 | Comando | Apelidos | Requer | Finalidade |
 | --- | --- | --- | --- |

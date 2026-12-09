@@ -112,7 +112,7 @@ Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Każd
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrator | Usunąć role z zapisanego stanu członka |
 | `deleteuserrolestate @user` | `dur` | Administrator | Zapomnieć zapisany stan członka |
 
-Odpowiedniki ukośnikowe znajdują się pod `/rolestates`.
+Odpowiedniki ukośnikowe znajdują się pod `/roles states`.
 
 ## Wskazówki i pułapki
 

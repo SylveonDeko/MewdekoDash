@@ -29,6 +29,12 @@ export interface LeaveFeedbackEntry {
   /** The human readable label for the reason. */
   reasonLabel: string | null;
 
+  /** The area key the owner said they were trying to set up, if they were asked. */
+  area: string | null;
+
+  /** The human readable label for the area. */
+  areaLabel: string | null;
+
   /** The free text the owner wrote, if any. */
   comment: string | null;
 
@@ -71,6 +77,7 @@ export interface LeaveFeedbackStats {
   pending: number;
   withComment: number;
   reasons: LeaveFeedbackReason[];
+  areas: LeaveFeedbackReason[];
 }
 
 /**
@@ -121,6 +128,7 @@ export type LeaveFeedbackStatus = "answered" | "dismissed" | "pending" | "commen
  */
 export interface LeaveFeedbackQuery {
   reason?: string;
+  area?: string;
   status?: LeaveFeedbackStatus;
   search?: string;
   page?: number;

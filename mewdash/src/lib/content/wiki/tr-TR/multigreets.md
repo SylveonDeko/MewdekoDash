@@ -129,7 +129,7 @@ Bye, boost ve karşılama DM mesajları bu sayfada değildir. Onları yukarıdak
 
 ## Komutlar
 
-Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Çoklu karşılama komutları `/multigreets add`, `/multigreets remove` gibi eğik çizgi komutları olarak da kullanılabilir.
+Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Çoklu karşılama komutları `/greet multi add`, `/greet multi remove` gibi eğik çizgi komutları olarak da kullanılabilir.
 
 | Komut | Takma adlar | Gerekli | Amaç |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Çoklu
 
 - `multigreetdelete` için botun Mesajları Yönet iznine, `multigreetwebhook` ve `leavehook` için ise Webhook'ları Yönet iznine ihtiyacı var.
 - Karşılama numaraları listedeki konumlardır; birini silmek sonrasındaki her şeyin numarasını kaydırır. Düzenlemeden önce `multigreetlist` komutunu çalıştır.
-- `multigreettype` komutundaki `off` seçeneği, `/multigreets type` ve kontrol panelindeki **Devre dışı** düğmesi aynı karşılama türünü ayarlar; bunlardan herhangi biri sistemi kapatır, karşılamaların silinmesi gerekmez.
+- `multigreettype` komutundaki `off` seçeneği, `/greet multi type` ve kontrol panelindeki **Devre dışı** düğmesi aynı karşılama türünü ayarlar; bunlardan herhangi biri sistemi kapatır, karşılamaların silinmesi gerekmez.
 - Davet yer tutucuları, katılım davete bağlanana kadar karşılamayı beş saniyeye kadar bekletir; böylece birkaç kişi aynı anda katıldığında bile davet eden doğru kişi olur.
 - Hoş geldin DM'i yalnızca üye, sunucu üyelerinden DM kabul ediyorsa çalışır. Başarısız DM'ler yok sayılır.
 - Rol Karşılamaları ayrı bir özelliktir; katılımda değil, bir rol verildiğinde tetiklenir.

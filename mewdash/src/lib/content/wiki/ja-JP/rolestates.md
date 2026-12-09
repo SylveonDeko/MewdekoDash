@@ -112,7 +112,7 @@ BANは別に扱われます。**Clear on Ban** が有効な場合、メンバー
 | `removerolesfromrolestate @user @role...` | `rrfrs` | 管理者 | メンバーの保存された状態からロールを削除します |
 | `deleteuserrolestate @user` | `dur` | 管理者 | メンバーの保存された状態を忘れさせます |
 
-スラッシュコマンドは `/rolestates` の下にあります。
+スラッシュコマンドは `/roles states` の下にあります。
 
 ## ヒントと注意点
 

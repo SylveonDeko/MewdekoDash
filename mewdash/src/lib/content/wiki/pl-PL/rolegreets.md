@@ -101,7 +101,7 @@ Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Powit
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Administrator | Czy boty uruchamiają powitanie |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Administrator | Tworzy webhook na kanale powitania z tą nazwą i awatarem albo go usuwa, gdy nie podano nazwy |
 
-Komendy slash znajdują się pod `/rolegreets` i mają te same akcje: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` i `list`.
+Komendy slash znajdują się pod `/greet role` i mają te same akcje: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` i `list`.
 
 ## Wskazówki i pułapki
 

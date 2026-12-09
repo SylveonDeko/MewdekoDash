@@ -101,7 +101,7 @@ Bunları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Karşılama
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Yönetici | Botların karşılamayı tetikleyip tetiklemeyeceğini belirler |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Yönetici | Karşılama kanalında verilen ad ve avatarla bir webhook oluşturur; ad verilmezse temizler |
 
-Eğik çizgi komutları `/rolegreets` altında aynı işlemlerle bulunur: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` ve `list`.
+Eğik çizgi komutları `/greet role` altında aynı işlemlerle bulunur: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` ve `list`.
 
 ## İpuçları ve dikkat edilecekler
 

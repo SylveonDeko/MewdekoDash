@@ -129,7 +129,7 @@ I messaggi di addio, boost e i messaggi privati di benvenuto non si trovano in q
 
 ## Comandi
 
-Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). I comandi dei saluti multipli sono disponibili anche come `/multigreets add`, `/multigreets remove` e così via.
+Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). I comandi dei saluti multipli sono disponibili anche come `/greet multi add`, `/greet multi remove` e così via.
 
 | Comando | Alias | Richiede | Scopo |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). I comandi d
 
 - `multigreetdelete` richiede che il bot abbia Gestisci messaggi, mentre `multigreetwebhook` e `leavehook` richiedono Gestisci webhook.
 - I numeri dei saluti sono posizioni nell'elenco, quindi rimuoverne uno sposta i numeri di tutti quelli successivi. Esegui `multigreetlist` prima di modificare.
-- L'opzione `off` di `multigreettype`, `/multigreets type` e il pulsante **Disattivato** della dashboard impostano tutti lo stesso tipo di saluto, quindi ognuno di essi spegne il sistema senza eliminare i tuoi saluti.
+- L'opzione `off` di `multigreettype`, `/greet multi type` e il pulsante **Disattivato** della dashboard impostano tutti lo stesso tipo di saluto, quindi ognuno di essi spegne il sistema senza eliminare i tuoi saluti.
 - I segnaposto degli inviti attendono fino a cinque secondi che l'ingresso venga attribuito prima di inviare il saluto, così l'invitante è corretto anche quando più persone entrano insieme.
 - Il messaggio privato di benvenuto funziona solo se il membro consente i messaggi privati dai membri del server. I messaggi privati non riusciti vengono ignorati.
 - I Saluti dei ruoli sono una funzione separata che si attiva quando un ruolo viene assegnato, non all'ingresso.

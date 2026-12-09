@@ -92,7 +92,7 @@ A aba **Estatísticas** mostra o número total de entradas, quantas alteram carg
 
 ## Comandos
 
-Execute estes comandos com o prefixo do seu servidor (`.`, a menos que você tenha alterado). Todos os comandos exigem Gerenciar Servidor. O `<index>` é o número mostrado por `liststatusroles`, começando em 1. As versões de barra ficam em `/statusroles`.
+Execute estes comandos com o prefixo do seu servidor (`.`, a menos que você tenha alterado). Todos os comandos exigem Gerenciar Servidor. O `<index>` é o número mostrado por `liststatusroles`, começando em 1. As versões de barra ficam em `/roles status`.
 
 | Comando | Apelidos | Requer | Finalidade |
 | --- | --- | --- | --- |

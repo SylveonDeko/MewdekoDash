@@ -59,7 +59,7 @@ L'onglet **Créer / Modifier** contient le formulaire pour tout ce qui précède
 
 ## Commandes
 
-Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Chaque commande existe aussi sous `/statrole`.
+Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Chaque commande existe aussi sous `/roles stat`.
 
 | Commande | Alias | Nécessite | Rôle |
 | --- | --- | --- | --- |

@@ -59,7 +59,7 @@ Zaman aralığı 1 ile 90 gün arasındadır ya da seriler dışında her şey i
 
 ## Komutlar
 
-Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Her komut `/statrole` altında da bulunur.
+Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Her komut `/roles stat` altında da bulunur.
 
 | Komut | Takma adlar | Gerekli | Amaç |
 | --- | --- | --- | --- |

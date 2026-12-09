@@ -12,6 +12,7 @@
   import StatsTab from "./components/StatsTab.svelte";
   import GreetsTab from "./components/GreetsTab.svelte";
   import TimeoutTab from "./components/TimeoutTab.svelte";
+  import RequestsTab from "./components/RequestsTab.svelte";
   import type { PageData } from "./$types";
 
   interface Props {
@@ -26,6 +27,7 @@
     { id: "status", label: m.features.statusrolesName(), icon: "fa-user-check" },
     { id: "stats", label: m.features.statrolesName(), icon: "fa-trophy" },
     { id: "greets", label: m.features.rolegreetsName(), icon: "fa-envelope" },
+    { id: "requests", label: m.roles.tabRequests(), icon: "fa-comment-dots" },
     { id: "timeout", label: m.roles.tabTimeout(), icon: "fa-clock" }
   ]);
 
@@ -85,6 +87,8 @@
         <StatsTab />
       {:else if activeTab === "greets"}
         <GreetsTab user={data.user} />
+      {:else if activeTab === "requests"}
+        <RequestsTab />
       {:else}
         <TimeoutTab user={data.user} />
       {/if}

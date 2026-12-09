@@ -92,7 +92,7 @@ La pestaña **Estadísticas** muestra el número total de entradas, cuántas cam
 
 ## Comandos
 
-Ejecútalos con el prefijo de tu servidor (`.` salvo que lo hayas cambiado). Todos los comandos requieren Gestionar servidor. El `<index>` es el número que muestra `liststatusroles`, empezando en 1. Las versiones con barra están bajo `/statusroles`.
+Ejecútalos con el prefijo de tu servidor (`.` salvo que lo hayas cambiado). Todos los comandos requieren Gestionar servidor. El `<index>` es el número que muestra `liststatusroles`, empezando en 1. Las versiones con barra están bajo `/roles status`.
 
 | Comando | Alias | Requiere | Para qué sirve |
 | --- | --- | --- | --- |

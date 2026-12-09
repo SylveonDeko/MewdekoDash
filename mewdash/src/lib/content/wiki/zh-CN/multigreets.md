@@ -129,7 +129,7 @@ related: [rolegreets, invites, administration]
 
 ## 命令
 
-请使用服务器的前缀运行以下命令（默认为 `.`，除非你已更改）。多条欢迎语命令也可以通过 `/multigreets add`、`/multigreets remove` 等斜杠命令使用。
+请使用服务器的前缀运行以下命令（默认为 `.`，除非你已更改）。多条欢迎语命令也可以通过 `/greet multi add`、`/greet multi remove` 等斜杠命令使用。
 
 | 命令 | 别名 | 所需权限 | 用途 |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ related: [rolegreets, invites, administration]
 
 - `multigreetdelete` 需要机器人拥有 管理消息 权限，`multigreetwebhook` 和 `leavehook` 需要 管理 Webhook 权限。
 - 欢迎语编号是其在列表中的位置，因此删除一条后，其后所有欢迎语的编号都会前移。编辑前请先运行 `multigreetlist`。
-- `multigreettype` 的 `off` 选项、`/multigreets type` 以及仪表板中的 **已禁用** 按钮都会设置相同的欢迎语类型，因此使用其中任何一种都会关闭该系统，但不会删除你的欢迎语。
+- `multigreettype` 的 `off` 选项、`/greet multi type` 以及仪表板中的 **已禁用** 按钮都会设置相同的欢迎语类型，因此使用其中任何一种都会关闭该系统，但不会删除你的欢迎语。
 - 邀请相关占位符会等待最多五秒，以确认加入来源后再发送欢迎消息，因此即使多人同时加入，邀请人也能正确显示。
 - 欢迎私信只有在成员允许接收服务器成员私信时才会生效。私信发送失败会被忽略。
 - 身份组欢迎语是独立的功能，它会在身份组被授予时触发，而不是在成员加入时触发。

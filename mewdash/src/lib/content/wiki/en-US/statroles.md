@@ -112,7 +112,7 @@ The editor has three cards. **Create activity role** saves a new rule, and **Sav
 
 ## Commands
 
-Run these with your server's prefix (`.` unless you changed it). Every command also exists under `/statrole`.
+Run these with your server's prefix (`.` unless you changed it). Every command also exists under `/roles stat`.
 
 | Command | Aliases | Needs | Purpose |
 | --- | --- | --- | --- |

@@ -129,7 +129,7 @@ Die Bye-, Boost- und Begrüßungs-DM-Nachrichten sind nicht auf dieser Seite. Le
 
 ## Befehle
 
-Führe diese mit dem Präfix deines Servers aus (`.`, falls du es nicht geändert hast). Multi-Begrüßungs-Befehle gibt es auch als `/multigreets add`, `/multigreets remove` und so weiter.
+Führe diese mit dem Präfix deines Servers aus (`.`, falls du es nicht geändert hast). Multi-Begrüßungs-Befehle gibt es auch als `/greet multi add`, `/greet multi remove` und so weiter.
 
 | Befehl | Aliase | Benötigt | Zweck |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Führe diese mit dem Präfix deines Servers aus (`.`, falls du es nicht geänder
 
 - `multigreetdelete` braucht, dass der Bot Nachrichten verwalten hat, und `multigreetwebhook` und `leavehook` brauchen Webhooks verwalten.
 - Begrüßungsnummern sind Positionen in der Liste, das Entfernen einer verschiebt also die Nummern von allem danach. Führe `multigreetlist` aus, bevor du bearbeitest.
-- Die Option `off` von `multigreettype`, `/multigreets type` und der Button **Deaktiviert** im Dashboard setzen alle denselben Begrüßungstyp, sodass jede davon das System ausschaltet, ohne deine Begrüßungen zu löschen.
+- Die Option `off` von `multigreettype`, `/greet multi type` und der Button **Deaktiviert** im Dashboard setzen alle denselben Begrüßungstyp, sodass jede davon das System ausschaltet, ohne deine Begrüßungen zu löschen.
 - Einladungs-Platzhalter warten bis zu fünf Sekunden darauf, dass der Beitritt zugeordnet wird, bevor die Begrüßung rausgeht, sodass der Einlader auch dann stimmt, wenn mehrere Leute gleichzeitig beitreten.
 - Die Willkommens-DM funktioniert nur, wenn das Mitglied DMs von Servermitgliedern erlaubt. Fehlgeschlagene DMs werden ignoriert.
 - Rollen-Begrüßungen sind eine separate Funktion, die auslöst, wenn eine Rolle vergeben wird, statt beim Beitritt.

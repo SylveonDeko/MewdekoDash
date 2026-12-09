@@ -101,7 +101,7 @@ Execute estes comandos com o prefixo do seu servidor (`.`, a menos que você ten
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Administrador | Define se bots disparam a boas-vindas |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Administrador | Cria um webhook no canal de boas-vindas com esse nome e avatar, ou o remove sem nome |
 
-Os comandos de barra ficam em `/rolegreets` com as mesmas ações: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` e `list`.
+Os comandos de barra ficam em `/greet role` com as mesmas ações: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` e `list`.
 
 ## Dicas e armadilhas
 

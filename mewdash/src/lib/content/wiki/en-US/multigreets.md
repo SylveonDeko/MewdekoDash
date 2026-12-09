@@ -86,7 +86,7 @@ Each message keeps its own card, so two join greets can look different. **Design
 
 If a card can't be drawn, the message is sent without it. Cards sent through a webhook are uploaded with the message. A goodbye message sent for several members at once has no card.
 
-The text commands can set the basics: `welcomecard <greet, bye, dmgreet, boost or rolegreet> <option> [value]` with the options `show`, `enable`, `disable`, `placement`, `color`, `textcolor`, `background`, `overlay`, `title`, `subtitle`, `font`, `avatar` and `reset`. For greet and rolegreet a change applies to every message of that kind. `enable` attaches the card and `placement` takes `none`, `embed` or `attached`. `welcomecardpreview [target]` sends a preview, and `backgroundpresets [category]` lists the presets. `welcomecard` and `welcomecardpreview` need Manage Server. The slash command is `/welcomecard` with `show`, `toggle`, `placement`, `text`, `style`, `background`, `reset`, `presets` and `preview`.
+The text commands can set the basics: `welcomecard <greet, bye, dmgreet, boost or rolegreet> <option> [value]` with the options `show`, `enable`, `disable`, `placement`, `color`, `textcolor`, `background`, `overlay`, `title`, `subtitle`, `font`, `avatar` and `reset`. For greet and rolegreet a change applies to every message of that kind. `enable` attaches the card and `placement` takes `none`, `embed` or `attached`. `welcomecardpreview [target]` sends a preview, and `backgroundpresets [category]` lists the presets. `welcomecard` and `welcomecardpreview` need Manage Server. The slash command is `/greet card` with `show`, `toggle`, `placement`, `text`, `style`, `background`, `reset`, `presets` and `preview`.
 
 ## Join roles
 
@@ -170,7 +170,7 @@ The full list of placeholders is on the placeholders page.
 
 ## Commands
 
-Run these with your server's prefix (`.` unless you changed it). Multi greet commands are also available as `/multigreets add`, `/multigreets remove` and so on.
+Run these with your server's prefix (`.` unless you changed it). Multi greet commands are also available as `/greet multi add`, `/greet multi remove` and so on.
 
 | Command | Aliases | Needs | Purpose |
 | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ Run these with your server's prefix (`.` unless you changed it). Multi greet com
 
 - `multigreetdelete` needs the bot to have Manage Messages, and `multigreetwebhook` and `leavehook` need Manage Webhooks.
 - Greet numbers used by commands are positions in the list, so removing one shifts the numbers of everything after it. Run `multigreetlist` before editing.
-- The **Join messages** switch, `multigreettype off` and `/multigreets type` all set the same greet type, so any of them turns the system off without deleting your greets.
+- The **Join messages** switch, `multigreettype off` and `/greet multi type` all set the same greet type, so any of them turns the system off without deleting your greets.
 - Invite placeholders wait up to five seconds for the join to be attributed before the greet goes out, so the inviter is right even when several people join at once.
 - The welcome DM only works if the member allows DMs from server members. Failed DMs are ignored.
 - Role Greets are a separate feature that fires when a role is given rather than on join.

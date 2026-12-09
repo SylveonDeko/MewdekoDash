@@ -112,7 +112,7 @@ related: [administration, statusroles]
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Адміністратор | Прибрати ролі зі збереженого стану учасника |
 | `deleteuserrolestate @user` | `dur` | Адміністратор | Забути збережений стан учасника |
 
-Slash-еквіваленти розташовані під `/rolestates`.
+Slash-еквіваленти розташовані під `/roles states`.
 
 ## Поради та пастки
 

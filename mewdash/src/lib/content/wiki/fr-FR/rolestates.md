@@ -112,7 +112,7 @@ Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifi�
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrateur | Retirer des rôles de l'état enregistré d'un membre |
 | `deleteuserrolestate @user` | `dur` | Administrateur | Oublier l'état enregistré d'un membre |
 
-Les équivalents slash se trouvent sous `/rolestates`.
+Les équivalents slash se trouvent sous `/roles states`.
 
 ## Astuces et pièges
 

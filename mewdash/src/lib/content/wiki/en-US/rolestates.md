@@ -131,7 +131,7 @@ Run these with your server's prefix (`.` unless you changed it). Every command i
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrator | Remove roles from a member's saved state |
 | `deleteuserrolestate @user` | `dur` | Administrator | Forget a member's saved state |
 
-Slash equivalents live under `/rolestates`.
+Slash equivalents live under `/roles states`.
 
 ## Tips and gotchas
 

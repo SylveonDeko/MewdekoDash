@@ -92,7 +92,7 @@ La scheda **Statistiche** mostra il numero totale di voci, quante cambiano i ruo
 
 ## Comandi
 
-Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). Ogni comando richiede Gestisci server. L'`<index>` è il numero mostrato da `liststatusroles`, a partire da 1. Le versioni slash si trovano sotto `/statusroles`.
+Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). Ogni comando richiede Gestisci server. L'`<index>` è il numero mostrato da `liststatusroles`, a partire da 1. Le versioni slash si trovano sotto `/roles status`.
 
 | Comando | Alias | Richiede | Scopo |
 | --- | --- | --- | --- |

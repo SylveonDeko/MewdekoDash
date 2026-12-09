@@ -101,7 +101,7 @@ Führe diese mit dem Präfix deines Servers aus (`.`, falls du es nicht geänder
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Administrator | Ob Bots diese Begrüßung auslösen |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Administrator | Einen Webhook im Begrüßungskanal mit diesem Namen und Avatar erstellen oder ohne Namen entfernen |
 
-Slash-Befehle gibt es unter `/rolegreets` mit denselben Aktionen: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` und `list`.
+Slash-Befehle gibt es unter `/greet role` mit denselben Aktionen: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` und `list`.
 
 ## Tipps und Stolperfallen
 

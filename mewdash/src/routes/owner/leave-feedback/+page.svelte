@@ -532,6 +532,9 @@
               </td>
               <td class="px-4 py-3" style="color: {$colorStore.text}">
                 {entry.reasonLabel ?? m.owner.leaveFeedbackReasonNotSelected()}
+                {#if entry.areaLabel}
+                  <div class="text-xs mt-0.5" style="color: {$colorStore.muted}">{entry.areaLabel}</div>
+                {/if}
                 {#if entry.comment}
                   <div class="text-xs mt-0.5" style="color: {$colorStore.muted}">{m.owner.leaveFeedbackHasAComment()}</div>
                 {/if}
@@ -609,6 +612,9 @@
           </div>
           <div class="mt-2 text-sm" style="color: {$colorStore.text}">
             {entry.reasonLabel ?? m.owner.leaveFeedbackReasonNoneSelected()}
+            {#if entry.areaLabel}
+              <div class="text-xs mt-0.5" style="color: {$colorStore.muted}">{entry.areaLabel}</div>
+            {/if}
           </div>
 
           {#if entry.comment}

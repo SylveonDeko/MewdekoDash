@@ -129,7 +129,7 @@ Los mensajes de despedida, boost y saludo por MD no están en esta página. Def�
 
 ## Comandos
 
-Ejecútalos con el prefijo de tu servidor (`.` salvo que lo hayas cambiado). Los comandos de multi saludos también están disponibles como `/multigreets add`, `/multigreets remove` y así sucesivamente.
+Ejecútalos con el prefijo de tu servidor (`.` salvo que lo hayas cambiado). Los comandos de multi saludos también están disponibles como `/greet multi add`, `/greet multi remove` y así sucesivamente.
 
 | Comando | Alias | Requiere | Para qué sirve |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Ejecútalos con el prefijo de tu servidor (`.` salvo que lo hayas cambiado). Los
 
 - `multigreetdelete` necesita que el bot tenga Gestionar mensajes, y `multigreetwebhook` y `leavehook` necesitan Gestionar webhooks.
 - Los números de los saludos son posiciones en la lista, así que quitar uno desplaza los números de todos los que van después. Ejecuta `multigreetlist` antes de editar.
-- La opción `off` de `multigreettype`, `/multigreets type` y el botón **Desactivado** del panel establecen el mismo tipo de saludo, así que cualquiera de ellos apaga el sistema sin eliminar tus saludos.
+- La opción `off` de `multigreettype`, `/greet multi type` y el botón **Desactivado** del panel establecen el mismo tipo de saludo, así que cualquiera de ellos apaga el sistema sin eliminar tus saludos.
 - Los marcadores de invitación esperan hasta cinco segundos a que la entrada se atribuya antes de que salga el saludo, así que el invitador es correcto incluso cuando entran varias personas a la vez.
 - El MD de bienvenida solo funciona si el miembro permite MD de miembros del servidor. Los MD fallidos se ignoran.
 - Los Saludos de rol son una función aparte que se activa cuando se da un rol en lugar de al entrar.

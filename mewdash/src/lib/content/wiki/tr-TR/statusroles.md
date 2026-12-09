@@ -92,7 +92,7 @@ Her şey Durum Rolleri sayfasındadır; üç sekmesi vardır: **Durum Rolleri**,
 
 ## Komutlar
 
-Bunları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Her komut Sunucuyu Yönet yetkisi gerektirir. `<index>`, `liststatusroles` tarafından gösterilen numaradır ve 1'den başlar. Eğik çizgi (slash) sürümleri `/statusroles` altındadır.
+Bunları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Her komut Sunucuyu Yönet yetkisi gerektirir. `<index>`, `liststatusroles` tarafından gösterilen numaradır ve 1'den başlar. Eğik çizgi (slash) sürümleri `/roles status` altındadır.
 
 | Komut | Takma adlar | Gerekli yetki | Amaç |
 | --- | --- | --- | --- |

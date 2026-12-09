@@ -59,7 +59,7 @@ Der Tab **Erstellen / Bearbeiten** ist das Formular für alles oben Genannte.
 
 ## Befehle
 
-Führe diese mit dem Präfix deines Servers aus (`.`, sofern du es nicht geändert hast). Jeder Befehl existiert auch unter `/statrole`.
+Führe diese mit dem Präfix deines Servers aus (`.`, sofern du es nicht geändert hast). Jeder Befehl existiert auch unter `/roles stat`.
 
 | Befehl | Aliase | Benötigt | Zweck |
 | --- | --- | --- | --- |

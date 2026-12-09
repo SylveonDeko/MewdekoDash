@@ -112,7 +112,7 @@ Ejecuta estos comandos con el prefijo de tu servidor (`.` a menos que lo hayas c
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrador | Quitar roles del estado guardado de un miembro |
 | `deleteuserrolestate @user` | `dur` | Administrador | Olvidar el estado guardado de un miembro |
 
-Los equivalentes de barra están bajo `/rolestates`.
+Los equivalentes de barra están bajo `/roles states`.
 
 ## Consejos y advertencias
 

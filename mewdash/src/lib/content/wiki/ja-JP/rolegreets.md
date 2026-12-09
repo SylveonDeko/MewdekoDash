@@ -101,7 +101,7 @@ Webhookを設定している場合、メッセージはWebhookの名前とアバ
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | 管理者 | Botが挨拶を発動させるかどうか |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | 管理者 | 挨拶のチャンネルに、指定した名前とアバターでWebhookを作成します。名前を指定しなければ解除します |
 
-スラッシュコマンドは `/rolegreets` の下にあり、同じ操作を提供します。`add`、`remove`、`removerole`、`message`、`delete`、`disable`、`greetbots`、`webhook`、`list` です。
+スラッシュコマンドは `/greet role` の下にあり、同じ操作を提供します。`add`、`remove`、`removerole`、`message`、`delete`、`disable`、`greetbots`、`webhook`、`list` です。
 
 ## ヒントと注意点
 

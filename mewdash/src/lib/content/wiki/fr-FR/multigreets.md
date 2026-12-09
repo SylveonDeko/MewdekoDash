@@ -129,7 +129,7 @@ Les messages d'au revoir, de boost et les MP d'accueil ne se trouvent pas sur ce
 
 ## Commandes
 
-Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Les commandes d'accueil multiple sont aussi disponibles sous `/multigreets add`, `/multigreets remove`, et ainsi de suite.
+Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Les commandes d'accueil multiple sont aussi disponibles sous `/greet multi add`, `/greet multi remove`, et ainsi de suite.
 
 | Commande | Alias | Nécessite | Rôle |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifi�
 
 - `multigreetdelete` nécessite que le bot ait Gérer les messages, et `multigreetwebhook` et `leavehook` nécessitent Gérer les webhooks.
 - Les numéros d'accueil sont des positions dans la liste ; supprimer un accueil décale donc les numéros de tous ceux qui suivent. Exécutez `multigreetlist` avant de modifier.
-- L'option `off` de `multigreettype`, `/multigreets type` et le bouton **Désactivé** du tableau de bord définissent tous le même type d'accueil ; l'un d'eux désactive donc le système sans supprimer vos accueils.
+- L'option `off` de `multigreettype`, `/greet multi type` et le bouton **Désactivé** du tableau de bord définissent tous le même type d'accueil ; l'un d'eux désactive donc le système sans supprimer vos accueils.
 - Les variables d'invitation attendent jusqu'à cinq secondes que l'arrivée soit attribuée avant l'envoi de l'accueil, afin que l'invitant soit correct même lorsque plusieurs personnes rejoignent en même temps.
 - Le MP de bienvenue ne fonctionne que si le membre autorise les MP des membres du serveur. Les MP non délivrés sont ignorés.
 - Les accueils de rôles sont une fonctionnalité distincte qui se déclenche lorsqu'un rôle est donné, et non à l'arrivée.

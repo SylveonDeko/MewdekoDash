@@ -112,7 +112,7 @@ Eseguili con il prefisso del tuo server (`.` se non lo hai cambiato). Ogni coman
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Amministratore | Rimuove ruoli dallo stato salvato di un membro |
 | `deleteuserrolestate @user` | `dur` | Amministratore | Dimentica lo stato salvato di un membro |
 
-Gli equivalenti slash si trovano sotto `/rolestates`.
+Gli equivalenti slash si trovano sotto `/roles states`.
 
 ## Suggerimenti e insidie
 

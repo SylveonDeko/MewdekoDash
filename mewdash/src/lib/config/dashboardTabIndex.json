@@ -285,6 +285,11 @@
         "icon": "fa-envelope"
       },
       {
+        "id": "requests",
+        "label": "Requests",
+        "icon": "fa-comment-dots"
+      },
+      {
         "id": "timeout",
         "label": "Join timeout",
         "icon": "fa-clock"

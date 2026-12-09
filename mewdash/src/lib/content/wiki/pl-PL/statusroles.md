@@ -92,7 +92,7 @@ Zakładka **Statystyki** pokazuje łączną liczbę wpisów, ile z nich zmienia 
 
 ## Komendy
 
-Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Każda komenda wymaga uprawnienia Zarządzaj serwerem. `<index>` to numer pokazywany przez `liststatusroles`, zaczynający się od 1. Wersje ukośnikowe znajdują się pod `/statusroles`.
+Uruchamiaj je z prefiksem swojego serwera (`.`, chyba że go zmieniłeś). Każda komenda wymaga uprawnienia Zarządzaj serwerem. `<index>` to numer pokazywany przez `liststatusroles`, zaczynający się od 1. Wersje ukośnikowe znajdują się pod `/roles status`.
 
 | Komenda | Aliasy | Wymaga | Cel |
 | --- | --- | --- | --- |

@@ -112,7 +112,7 @@ Bu komutları sunucunun ön ekiyle çalıştır (değiştirmediysen `.`). Bu mod
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Yönetici | Bir üyenin kayıtlı durumundan roller çıkar |
 | `deleteuserrolestate @user` | `dur` | Yönetici | Bir üyenin kayıtlı durumunu unut |
 
-Slash karşılıkları `/rolestates` altında bulunur.
+Slash karşılıkları `/roles states` altında bulunur.
 
 ## İpuçları ve tuzaklar
 

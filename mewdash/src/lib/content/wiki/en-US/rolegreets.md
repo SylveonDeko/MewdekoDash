@@ -107,7 +107,7 @@ Run these with your server's prefix (`.` unless you changed it). Greets are numb
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Administrator | Whether bots trigger the greet |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Administrator | Create a webhook in the greet channel with that name and avatar, or clear it with no name |
 
-Slash commands live under `/rolegreets` with the same actions: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` and `list`.
+Slash commands live under `/greet role` with the same actions: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` and `list`.
 
 ## Tips and gotchas
 

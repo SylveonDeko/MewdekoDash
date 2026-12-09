@@ -7589,6 +7589,14 @@ export const m = {
     actionsStatusRolesDesc: () => t("dashboard", "actions_status_roles_desc", "Custom status-based roles"),
     /** Reward users for voting */
     actionsVoteRewardsDesc: () => t("dashboard", "actions_vote_rewards_desc", "Reward users for voting"),
+    /** A few settings most servers set up first. */
+    checklistIntro: () => t("dashboard", "checklist_intro", "A few settings most servers set up first."),
+    /** Run the setup wizard */
+    checklistRunWizard: () => t("dashboard", "checklist_run_wizard", "Run the setup wizard"),
+    /** Getting started */
+    checklistTitle: () => t("dashboard", "checklist_title", "Getting started"),
+    /** XP level up messages */
+    checklistXpNotifications: () => t("dashboard", "checklist_xp_notifications", "XP level up messages"),
     /** Active forms */
     communityActiveForms: () => t("dashboard", "community_active_forms", "Active forms"),
     /** Active members */
@@ -17698,6 +17706,78 @@ export const m = {
     /** The bot needs Manage Roles to give out roles */
     warnBotManageRoles: () => t("role-menus", "warn_bot_manage_roles", "The bot needs Manage Roles to give out roles"),
   },
+  roleRequests: {
+    /** Ignore for (seconds) */
+    backoffSecondsLabel: () => t("role-requests", "backoff_seconds_label", "Ignore for (seconds)"),
+    /** 0 turns backoff off */
+    backoffThresholdHint: () => t("role-requests", "backoff_threshold_hint", "0 turns backoff off"),
+    /** Requests before backoff */
+    backoffThresholdLabel: () => t("role-requests", "backoff_threshold_label", "Requests before backoff"),
+    /** Count requests over (seconds) */
+    backoffWindowLabel: () => t("role-requests", "backoff_window_label", "Count requests over (seconds)"),
+    /** 0 for no cap */
+    channelCapHint: () => t("role-requests", "channel_cap_hint", "0 for no cap"),
+    /** Replies per channel per minute */
+    channelCapLabel: () => t("role-requests", "channel_cap_label", "Replies per channel per minute"),
+    /** Choose channels */
+    channelsPlaceholder: () => t("role-requests", "channels_placeholder", "Choose channels"),
+    /** 0 keeps the reply */
+    deleteAfterHint: () => t("role-requests", "delete_after_hint", "0 keeps the reply"),
+    /** Delete the reply after (seconds) */
+    deleteAfterLabel: () => t("role-requests", "delete_after_label", "Delete the reply after (seconds)"),
+    /** %user.mention%, %roles%, %roles.add%, %roles.remove% and %server.name% work here. */
+    descriptionHint: () => t("role-requests", "description_hint", "%user.mention%, %roles%, %roles.add%, %roles.remove% and %server.name% work here."),
+    /** Empty uses the default text. */
+    descriptionPlaceholder: () => t("role-requests", "description_placeholder", "Empty uses the default text."),
+    /** Could not save the keywords */
+    errorKeywords: () => t("role-requests", "error_keywords", "Could not save the keywords"),
+    /** Could not load role requests */
+    errorLoad: () => t("role-requests", "error_load", "Could not load role requests"),
+    /** Could not save the role request settings */
+    errorSave: () => t("role-requests", "error_save", "Could not save the role request settings"),
+    /** Add keyword */
+    keywordAdd: () => t("role-requests", "keyword_add", "Add keyword"),
+    /** Add a keyword */
+    keywordPlaceholder: () => t("role-requests", "keyword_placeholder", "Add a keyword"),
+    /** Remove {keyword} */
+    keywordRemove: (p: { keyword: P }) => t("role-requests", "keyword_remove", "Remove {keyword}", p),
+    /** No roles can be requested yet */
+    keywordsEmpty: () => t("role-requests", "keywords_empty", "No roles can be requested yet"),
+    /** Keywords */
+    keywordsTitle: () => t("role-requests", "keywords_title", "Keywords"),
+    /** Limits */
+    limitsTitle: () => t("role-requests", "limits_title", "Limits"),
+    /** Time in the server before I reply */
+    minAgeLabel: () => t("role-requests", "min_age_label", "Time in the server before I reply"),
+    /** Say when a role can't be self assigned */
+    replyNotAssignable: () => t("role-requests", "reply_not_assignable", "Say when a role can't be self assigned"),
+    /** Reply */
+    replyTitle: () => t("role-requests", "reply_title", "Reply"),
+    /** Show more */
+    showMore: () => t("role-requests", "show_more", "Show more"),
+    /** Server onboarding */
+    sourceOnboarding: () => t("role-requests", "source_onboarding", "Server onboarding"),
+    /** Reaction roles */
+    sourceReactionRoles: () => t("role-requests", "source_reaction_roles", "Reaction roles"),
+    /** Role menus */
+    sourceRoleMenus: () => t("role-requests", "source_role_menus", "Role menus"),
+    /** Self assignable roles */
+    sourceSelfAssignable: () => t("role-requests", "source_self_assignable", "Self assignable roles"),
+    /** Roles members can ask for */
+    sourcesTitle: () => t("role-requests", "sources_title", "Roles members can ask for"),
+    /** Add {keyword} */
+    suggestionAccept: (p: { keyword: P }) => t("role-requests", "suggestion_accept", "Add {keyword}", p),
+    /** Dismiss {keyword} */
+    suggestionDismiss: (p: { keyword: P }) => t("role-requests", "suggestion_dismiss", "Dismiss {keyword}", p),
+    /** Suggestions */
+    suggestionsLabel: () => t("role-requests", "suggestions_label", "Suggestions"),
+    /** Refresh onboarding */
+    tabRefreshOnboarding: () => t("role-requests", "tab_refresh_onboarding", "Refresh onboarding"),
+    /** Role requests */
+    title: () => t("role-requests", "title", "Role requests"),
+    /** Empty uses the default title. */
+    titlePlaceholder: () => t("role-requests", "title_placeholder", "Empty uses the default title."),
+  },
   rolegreets: {
     /** Add role greet */
     pageAddButton: () => t("rolegreets", "page_add_button", "Add role greet"),
@@ -17759,6 +17839,8 @@ export const m = {
   roles: {
     /** Roles */
     pageHeadTitle: () => t("roles", "page_head_title", "Roles"),
+    /** Requests */
+    tabRequests: () => t("roles", "tab_requests", "Requests"),
     /** Join timeout */
     tabTimeout: () => t("roles", "tab_timeout", "Join timeout"),
   },
@@ -21049,6 +21131,8 @@ export const m = {
     aiHideWebSearch: () => t("utility", "ai_hide_web_search", "Hide \"searching the web\" notices"),
     /** Failed to load the AI settings */
     aiLoadFailed: () => t("utility", "ai_load_failed", "Failed to load the AI settings"),
+    /** What it can look up */
+    aiLookups: () => t("utility", "ai_lookups", "What it can look up"),
     /** Model id, e.g. gpt-4o-mini */
     aiModelIdPlaceholder: () => t("utility", "ai_model_id_placeholder", "Model id, e.g. gpt-4o-mini"),
     /** Select model */
@@ -21069,10 +21153,20 @@ export const m = {
     aiResponsePlaceholder: () => t("utility", "ai_response_placeholder", "The assistant's reply"),
     /** Failed to save AI settings */
     aiSaveFailed: () => t("utility", "ai_save_failed", "Failed to save AI settings"),
+    /** Channels it can search */
+    aiSearchChannels: () => t("utility", "ai_search_channels", "Channels it can search"),
+    /** Members only get results from channels they can see. */
+    aiSearchChannelsHint: () => t("utility", "ai_search_channels_hint", "Members only get results from channels they can see."),
+    /** Sites it can read */
+    aiSites: () => t("utility", "ai_sites", "Sites it can read"),
+    /** One per line, like docs.example.com */
+    aiSitesHint: () => t("utility", "ai_sites_hint", "One per line, like docs.example.com"),
     /** System prompt */
     aiSystemPrompt: () => t("utility", "ai_system_prompt", "System prompt"),
     /** You are a helpful assistant for this community... */
     aiSystemPromptPlaceholder: () => t("utility", "ai_system_prompt_placeholder", "You are a helpful assistant for this community..."),
+    /** Staff copy of each chat */
+    aiTranscriptChannel: () => t("utility", "ai_transcript_channel", "Staff copy of each chat"),
     /** Allow web search */
     aiWebSearch: () => t("utility", "ai_web_search", "Allow web search"),
     /** Respond through a webhook for a custom name and avatar */
@@ -21131,8 +21225,6 @@ export const m = {
     autopublishRemoveUserFailed: () => t("utility", "autopublish_remove_user_failed", "Failed to remove user"),
     /** Failed to remove word */
     autopublishRemoveWordFailed: () => t("utility", "autopublish_remove_word_failed", "Failed to remove word"),
-    /** What it can look up */
-    aiLookups: () => t("utility", "ai_lookups", "What it can look up"),
     /** Skip messages from these users */
     autopublishSkipUsers: () => t("utility", "autopublish_skip_users", "Skip messages from these users"),
     /** Skip messages containing these words */
@@ -21153,20 +21245,10 @@ export const m = {
     nsfwCardTitle: (p: { count: P }) => t("utility", "nsfw_card_title", "Blocked NSFW tags ({count})", p),
     /** No tags blocked. */
     nsfwEmpty: () => t("utility", "nsfw_empty", "No tags blocked."),
-    /** Channels it can search */
-    aiSearchChannels: () => t("utility", "ai_search_channels", "Channels it can search"),
-    /** Members only get results from channels they can see. */
-    aiSearchChannelsHint: () => t("utility", "ai_search_channels_hint", "Members only get results from channels they can see."),
-    /** Sites it can read */
-    aiSites: () => t("utility", "ai_sites", "Sites it can read"),
-    /** One per line, like docs.example.com */
-    aiSitesHint: () => t("utility", "ai_sites_hint", "One per line, like docs.example.com"),
     /** Failed to load blocked tags */
     nsfwLoadFailed: () => t("utility", "nsfw_load_failed", "Failed to load blocked tags"),
     /** Tag to block */
     nsfwTagAria: () => t("utility", "nsfw_tag_aria", "Tag to block"),
-    /** Staff copy of each chat */
-    aiTranscriptChannel: () => t("utility", "ai_transcript_channel", "Staff copy of each chat"),
     /** Tag to block, e.g. gore */
     nsfwTagPlaceholder: () => t("utility", "nsfw_tag_placeholder", "Tag to block, e.g. gore"),
     /** Unblock {tag} */
@@ -23199,4 +23281,4 @@ export const m = {
 } as const;
 
 /** Module names that exist in the source locale, for loading other locales lazily later. */
-export const modules = ["_common","access","achievements","administration","administration-roles","afk","alerts","analytics","auditlog","automations","automod","birthday","brand","bridges","channel-access","channel-messages","chat-triggers","chatsaver","confessions","counting","currency","custom-bot","customvoice","dashboard","designs","embedbuilder","feature-requests","features","feeds","filter","forms","giveaways","globallist","highlights","home","import","invites","join-role-timeout","layout","legal","linkfix","liveboards","logging","me","messagestats","minecraft","moderation","monitoring","multigreets","music","owner","patreon","placeholders","plugin","polls","public","repeaters","reputation","role-menus","rolegreets","roles","rolestates","server-tools","serverstats","settings","shared","shortcuts","starboard","statchannels","statroles","statusroles","streams","suggestions","tickets","todo","translate","twitch","utility","votes","widgets","wiki","wiki-manage","wizard","wordoftheday","xp"] as const;
+export const modules = ["_common","access","achievements","administration","administration-roles","afk","alerts","analytics","auditlog","automations","automod","birthday","brand","bridges","channel-access","channel-messages","chat-triggers","chatsaver","confessions","counting","currency","custom-bot","customvoice","dashboard","designs","embedbuilder","feature-requests","features","feeds","filter","forms","giveaways","globallist","highlights","home","import","invites","join-role-timeout","layout","legal","linkfix","liveboards","logging","me","messagestats","minecraft","moderation","monitoring","multigreets","music","owner","patreon","placeholders","plugin","polls","public","repeaters","reputation","role-menus","role-requests","rolegreets","roles","rolestates","server-tools","serverstats","settings","shared","shortcuts","starboard","statchannels","statroles","statusroles","streams","suggestions","tickets","todo","translate","twitch","utility","votes","widgets","wiki","wiki-manage","wizard","wordoftheday","xp"] as const;

@@ -92,7 +92,7 @@ Der Tab **Statistiken** zeigt die Gesamtzahl der Einträge, wie viele davon Roll
 
 ## Befehle
 
-Führe diese mit dem Präfix deines Servers aus (`.`, sofern du es nicht geändert hast). Jeder Befehl benötigt Server verwalten. `<index>` ist die Nummer, die `liststatusroles` anzeigt, beginnend bei 1. Slash-Versionen liegen unter `/statusroles`.
+Führe diese mit dem Präfix deines Servers aus (`.`, sofern du es nicht geändert hast). Jeder Befehl benötigt Server verwalten. `<index>` ist die Nummer, die `liststatusroles` anzeigt, beginnend bei 1. Slash-Versionen liegen unter `/roles status`.
 
 | Befehl | Aliase | Benötigt | Zweck |
 | --- | --- | --- | --- |

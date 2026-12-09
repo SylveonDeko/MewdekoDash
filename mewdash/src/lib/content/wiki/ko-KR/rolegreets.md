@@ -101,7 +101,7 @@ related: [multigreets, embedbuilder, administration]
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | 관리자 | 봇이 이 환영 메시지를 발동시킬지 정해요 |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | 관리자 | 환영 채널에 지정한 이름과 아바타로 웹후크를 만들어요. 이름 없이 실행하면 제거해요 |
 
-슬래시 명령어는 `/rolegreets` 아래에 같은 동작으로 있어요: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook`, `list`.
+슬래시 명령어는 `/greet role` 아래에 같은 동작으로 있어요: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook`, `list`.
 
 ## Tips and gotchas
 

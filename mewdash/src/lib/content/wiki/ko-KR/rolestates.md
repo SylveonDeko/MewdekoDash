@@ -112,7 +112,7 @@ related: [administration, statusroles]
 | `removerolesfromrolestate @user @role...` | `rrfrs` | 관리자 | 멤버의 저장된 상태에서 역할 제거 |
 | `deleteuserrolestate @user` | `dur` | 관리자 | 멤버의 저장된 상태 잊기 |
 
-슬래시 명령어는 `/rolestates` 아래에 있어요.
+슬래시 명령어는 `/roles states` 아래에 있어요.
 
 ## 팁과 주의 사항
 

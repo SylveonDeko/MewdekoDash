@@ -101,7 +101,7 @@ related: [multigreets, embedbuilder, administration]
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | 管理员 | 是否由机器人账号触发问候 |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | 管理员 | 在问候频道中以该名称和头像创建 Webhook；不带名称则清除 |
 
-斜杠命令位于 `/rolegreets` 下，执行相同操作：`add`、`remove`、`removerole`、`message`、`delete`、`disable`、`greetbots`、`webhook` 和 `list`。
+斜杠命令位于 `/greet role` 下，执行相同操作：`add`、`remove`、`removerole`、`message`、`delete`、`disable`、`greetbots`、`webhook` 和 `list`。
 
 ## 提示与注意事项
 

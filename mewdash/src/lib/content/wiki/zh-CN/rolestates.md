@@ -112,7 +112,7 @@ related: [administration, statusroles]
 | `removerolesfromrolestate @user @role...` | `rrfrs` | 管理员 | 从成员已保存的状态中移除身份组 |
 | `deleteuserrolestate @user` | `dur` | 管理员 | 删除成员已保存的状态 |
 
-斜杠命令位于 `/rolestates` 下。
+斜杠命令位于 `/roles states` 下。
 
 ## 小贴士与注意事项
 

@@ -101,7 +101,7 @@ Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifi�
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Administrateur | Indique si les bots déclenchent le message |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Administrateur | Créer un webhook dans le salon du message avec ce nom et cet avatar, ou le supprimer sans nom |
 
-Les commandes slash se trouvent sous `/rolegreets` avec les mêmes actions : `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` et `list`.
+Les commandes slash se trouvent sous `/greet role` avec les mêmes actions : `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` et `list`.
 
 ## Astuces et pièges
 

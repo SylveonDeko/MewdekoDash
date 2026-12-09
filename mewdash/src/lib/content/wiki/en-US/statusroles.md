@@ -96,7 +96,7 @@ The **Statistics** card shows **Total status roles**, **Active configs** (entrie
 
 ## Commands
 
-Run these with your server's prefix (`.` unless you changed it). Every command needs Manage Server. The `<index>` is the number shown by `liststatusroles`, starting at 1. Slash versions are under `/statusroles`.
+Run these with your server's prefix (`.` unless you changed it). Every command needs Manage Server. The `<index>` is the number shown by `liststatusroles`, starting at 1. Slash versions are under `/roles status`.
 
 | Command | Aliases | Needs | Purpose |
 | --- | --- | --- | --- |

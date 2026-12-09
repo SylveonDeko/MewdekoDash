@@ -59,7 +59,7 @@ La pestaña **Crear / Editar** es el formulario para todo lo anterior.
 
 ## Comandos
 
-Ejecuta estos comandos con el prefijo de tu servidor (`.` a menos que lo hayas cambiado). Todos los comandos también existen bajo `/statrole`.
+Ejecuta estos comandos con el prefijo de tu servidor (`.` a menos que lo hayas cambiado). Todos los comandos también existen bajo `/roles stat`.
 
 | Comando | Alias | Requiere | Función |
 | --- | --- | --- | --- |

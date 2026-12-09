@@ -1,6 +1,7 @@
 // lib/api/wizard/wizard.ts
 import { apiRequest } from "../core";
 import type {
+  WizardChecklistResponse,
   WizardCompleteResponse,
   WizardDecisionResponse,
   WizardStateResponse,
@@ -77,6 +78,21 @@ export const wizardApi = {
       "POST",
       userId ?? null,
     ),
+
+  /**
+   * Gets the getting started checklist for a guild
+   * @param guildId The guild ID
+   * @returns Whether to show the checklist and which items are configured
+   */
+  getChecklist: (guildId: bigint | string) =>
+    apiRequest<WizardChecklistResponse>(`Wizard/checklist/${guildId}`),
+
+  /**
+   * Closes the getting started checklist for a guild
+   * @param guildId The guild ID
+   */
+  dismissChecklist: (guildId: bigint | string) =>
+    apiRequest<void>(`Wizard/checklist/${guildId}/dismiss`, "POST"),
 
   /**
    * Checks bot permissions in a guild

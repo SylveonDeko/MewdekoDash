@@ -101,7 +101,7 @@ Eseguili con il prefisso del tuo server (`.` se non lo hai cambiato). I saluti s
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Amministratore | Se i bot attivano il saluto |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Amministratore | Crea un webhook nel canale del saluto con quel nome e avatar, oppure lo rimuove senza nome |
 
-I comandi slash si trovano sotto `/rolegreets` con le stesse azioni: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` e `list`.
+I comandi slash si trovano sotto `/greet role` con le stesse azioni: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` e `list`.
 
 ## Suggerimenti e insidie
 

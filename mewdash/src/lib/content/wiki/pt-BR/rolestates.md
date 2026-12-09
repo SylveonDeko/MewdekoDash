@@ -112,7 +112,7 @@ Execute estes comandos com o prefixo do seu servidor (`.`, a menos que você ten
 | `removerolesfromrolestate @user @role...` | `rrfrs` | Administrador | Remove cargos do estado salvo de um membro |
 | `deleteuserrolestate @user` | `dur` | Administrador | Esquece o estado salvo de um membro |
 
-As equivalentes de barra ficam em `/rolestates`.
+As equivalentes de barra ficam em `/roles states`.
 
 ## Dicas e armadilhas
 

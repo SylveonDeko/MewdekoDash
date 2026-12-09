@@ -129,7 +129,7 @@ As mensagens de despedida, de boost e de DM de boas-vindas não estão nesta pá
 
 ## Comandos
 
-Execute-os com o prefixo do seu servidor (`.`, a menos que você tenha alterado). Os comandos de boas-vindas múltiplas também estão disponíveis como `/multigreets add`, `/multigreets remove` e assim por diante.
+Execute-os com o prefixo do seu servidor (`.`, a menos que você tenha alterado). Os comandos de boas-vindas múltiplas também estão disponíveis como `/greet multi add`, `/greet multi remove` e assim por diante.
 
 | Comando | Apelidos | Requer | Finalidade |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Execute-os com o prefixo do seu servidor (`.`, a menos que você tenha alterado)
 
 - `multigreetdelete` exige que o bot tenha Gerenciar mensagens, e `multigreetwebhook` e `leavehook` exigem Gerenciar webhooks.
 - Os números das boas-vindas são posições na lista, então remover uma desloca os números de tudo que vem depois. Execute `multigreetlist` antes de editar.
-- A opção `off` de `multigreettype`, `/multigreets type` e o botão **Desativado** do painel definem o mesmo tipo de boas-vindas, então qualquer um deles desliga o sistema sem excluir suas boas-vindas.
+- A opção `off` de `multigreettype`, `/greet multi type` e o botão **Desativado** do painel definem o mesmo tipo de boas-vindas, então qualquer um deles desliga o sistema sem excluir suas boas-vindas.
 - Os placeholders de convite esperam até cinco segundos para a entrada ser atribuída antes de a boas-vindas sair, então quem convidou está certo mesmo quando várias pessoas entram ao mesmo tempo.
 - A DM de boas-vindas só funciona se o membro permitir DMs de membros do servidor. DMs que falham são ignoradas.
 - As Boas-vindas de Cargo são um recurso separado que dispara quando um cargo é dado, e não na entrada.

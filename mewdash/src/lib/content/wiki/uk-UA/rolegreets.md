@@ -101,7 +101,7 @@ related: [multigreets, embedbuilder, administration]
 | `rolegreetgreetbots <id> <true/false>` | `rolegreetbots`, `rggb` | Адміністратор | Чи запускають привітання боти |
 | `rolegreetwebhook <id> [name] [avatar url]` | `rgwebhook`, `rghook`, `rgh` | Адміністратор | Створити webhook у каналі привітання з цим ім'ям і аватаром, або очистити його без імені |
 
-Слеш-команди розташовані під `/rolegreets` з тими самими діями: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` і `list`.
+Слеш-команди розташовані під `/greet role` з тими самими діями: `add`, `remove`, `removerole`, `message`, `delete`, `disable`, `greetbots`, `webhook` і `list`.
 
 ## Поради та застереження
 

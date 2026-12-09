@@ -59,7 +59,7 @@ Zakładka **Utwórz / edytuj** to formularz dla wszystkiego powyżej.
 
 ## Komendy
 
-Uruchamiaj je z prefiksem serwera (`.`, chyba że go zmieniłeś). Każda komenda działa także pod `/statrole`.
+Uruchamiaj je z prefiksem serwera (`.`, chyba że go zmieniłeś). Każda komenda działa także pod `/roles stat`.
 
 | Komenda | Aliasy | Wymaga | Cel |
 | --- | --- | --- | --- |

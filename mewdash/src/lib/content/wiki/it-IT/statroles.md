@@ -59,7 +59,7 @@ La scheda **Crea / Modifica** è il modulo per tutto quanto descritto sopra.
 
 ## Comandi
 
-Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). Ogni comando esiste anche sotto `/statrole`.
+Eseguili con il prefisso del tuo server (`.` se non l'hai cambiato). Ogni comando esiste anche sotto `/roles stat`.
 
 | Comando | Alias | Richiede | Scopo |
 | --- | --- | --- | --- |

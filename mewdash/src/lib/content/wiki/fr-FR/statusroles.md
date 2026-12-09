@@ -92,7 +92,7 @@ L'onglet **Statistiques** affiche le nombre total d'entrées, celles qui modifie
 
 ## Commandes
 
-Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Chaque commande nécessite la permission Gérer le serveur. Le `<index>` est le numéro affiché par `liststatusroles`, en commençant à 1. Les versions slash se trouvent sous `/statusroles`.
+Exécutez-les avec le préfixe de votre serveur (`.` sauf si vous l'avez modifié). Chaque commande nécessite la permission Gérer le serveur. Le `<index>` est le numéro affiché par `liststatusroles`, en commençant à 1. Les versions slash se trouvent sous `/roles status`.
 
 | Commande | Alias | Nécessite | Rôle |
 | --- | --- | --- | --- |

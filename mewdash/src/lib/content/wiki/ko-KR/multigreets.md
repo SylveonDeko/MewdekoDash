@@ -129,7 +129,7 @@ related: [rolegreets, invites, administration]
 
 ## 명령어
 
-이 명령어는 서버 접두사로 실행하세요(변경하지 않았다면 `.`이에요). 다중 인사 명령어는 `/multigreets add`, `/multigreets remove` 같은 슬래시 명령어로도 쓸 수 있어요.
+이 명령어는 서버 접두사로 실행하세요(변경하지 않았다면 `.`이에요). 다중 인사 명령어는 `/greet multi add`, `/greet multi remove` 같은 슬래시 명령어로도 쓸 수 있어요.
 
 | 명령어 | 별칭 | 필요 권한 | 용도 |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ related: [rolegreets, invites, administration]
 
 - `multigreetdelete`에는 봇의 **메시지 관리** 권한이 필요하고, `multigreetwebhook`과 `leavehook`에는 **웹후크 관리** 권한이 필요해요.
 - 인사 번호는 목록 위치를 기준으로 해요. 그래서 하나를 제거하면 그 뒤 인사들의 번호가 바뀌어요. 수정하기 전에 `multigreetlist`를 실행하세요.
-- `multigreettype`의 `off` 옵션, `/multigreets type`, 대시보드의 **비활성화됨** 버튼은 모두 같은 인사 유형을 설정해요. 그러니 어느 것이든 인사를 지우지 않고 시스템만 끌 수 있어요.
+- `multigreettype`의 `off` 옵션, `/greet multi type`, 대시보드의 **비활성화됨** 버튼은 모두 같은 인사 유형을 설정해요. 그러니 어느 것이든 인사를 지우지 않고 시스템만 끌 수 있어요.
 - 초대 플레이스홀더는 입장을 초대에 연결할 때까지 최대 5초 기다렸다가 인사를 보내요. 그래서 여러 명이 동시에 들어와도 초대자가 정확하게 나와요.
 - 환영 DM은 멤버가 서버 멤버의 DM을 허용했을 때만 작동해요. 실패한 DM은 무시돼요.
 - 역할 인사는 별도의 기능이에요. 입장할 때가 아니라 역할을 받을 때 실행돼요.

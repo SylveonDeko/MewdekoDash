@@ -47,6 +47,25 @@ export interface WizardStateResponse {
 }
 
 /**
+ * One item of the getting started checklist
+ * Maps to Mewdeko.Controllers.Common.Wizard.WizardChecklistItem
+ */
+export interface WizardChecklistItem {
+  id: string;
+  done: boolean;
+}
+
+/**
+ * Getting started checklist state of a guild
+ * Maps to Mewdeko.Controllers.Common.Wizard.WizardChecklistResponse
+ */
+export interface WizardChecklistResponse {
+  guildId: bigint;
+  visible: boolean;
+  items: WizardChecklistItem[];
+}
+
+/**
  * Feature configuration result
  */
 export interface FeatureConfigResult {
