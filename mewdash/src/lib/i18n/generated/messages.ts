@@ -17707,6 +17707,10 @@ export const m = {
     warnBotManageRoles: () => t("role-menus", "warn_bot_manage_roles", "The bot needs Manage Roles to give out roles"),
   },
   roleRequests: {
+    /** Uses the Anthropic model from your AI chat settings */
+    aiHint: () => t("role-requests", "ai_hint", "Uses the Anthropic model from your AI chat settings"),
+    /** Use AI when a member describes a role without naming it */
+    aiLabel: () => t("role-requests", "ai_label", "Use AI when a member describes a role without naming it"),
     /** Ignore for (seconds) */
     backoffSecondsLabel: () => t("role-requests", "backoff_seconds_label", "Ignore for (seconds)"),
     /** 0 turns backoff off */
@@ -17735,6 +17739,10 @@ export const m = {
     errorLoad: () => t("role-requests", "error_load", "Could not load role requests"),
     /** Could not save the role request settings */
     errorSave: () => t("role-requests", "error_save", "Could not save the role request settings"),
+    /** Members can ask for a role the server doesn't have yet */
+    ideaChannelHint: () => t("role-requests", "idea_channel_hint", "Members can ask for a role the server doesn't have yet"),
+    /** Staff channel for new role ideas */
+    ideaChannelLabel: () => t("role-requests", "idea_channel_label", "Staff channel for new role ideas"),
     /** Add keyword */
     keywordAdd: () => t("role-requests", "keyword_add", "Add keyword"),
     /** Add a keyword */

@@ -20,6 +20,10 @@ export interface RoleRequestSettings {
   embedTitle?: string | null;
   embedDescription?: string | null;
   embedColor?: number | null;
+  ideaChannelId?: bigint | null;
+  useAi?: boolean;
+  /** Whether the server has an Anthropic key and model saved in its AI chat settings. Read only */
+  aiAvailable?: boolean;
 }
 
 /** A role members can ask for, with its saved keywords and suggested ones */

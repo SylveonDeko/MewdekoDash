@@ -1,4 +1,6 @@
 {
+  "ai_hint": "Uses the Anthropic model from your AI chat settings",
+  "ai_label": "Use AI when a member describes a role without naming it",
   "backoff_seconds_label": "Ignore for (seconds)",
   "backoff_threshold_hint": "0 turns backoff off",
   "backoff_threshold_label": "Requests before backoff",
@@ -13,6 +15,8 @@
   "error_keywords": "Could not save the keywords",
   "error_load": "Could not load role requests",
   "error_save": "Could not save the role request settings",
+  "idea_channel_hint": "Members can ask for a role the server doesn't have yet",
+  "idea_channel_label": "Staff channel for new role ideas",
   "keyword_add": "Add keyword",
   "keyword_placeholder": "Add a keyword",
   "keyword_remove": "Remove {keyword}",

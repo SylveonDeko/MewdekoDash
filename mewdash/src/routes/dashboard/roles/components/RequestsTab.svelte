@@ -40,6 +40,9 @@
     embedTitle: string;
     embedDescription: string;
     colorText: string;
+    ideaChannelId: string | null;
+    useAi: boolean;
+    aiAvailable: boolean;
   }
 
   let form = $state<Form | null>(null);
@@ -101,7 +104,10 @@
       deleteAfterSeconds: s.deleteAfterSeconds,
       embedTitle: s.embedTitle ?? "",
       embedDescription: s.embedDescription ?? "",
-      colorText: toHex(s.embedColor)
+      colorText: toHex(s.embedColor),
+      ideaChannelId: s.ideaChannelId ? String(s.ideaChannelId) : null,
+      useAi: s.useAi === true,
+      aiAvailable: s.aiAvailable === true
     };
   }
 
@@ -124,7 +130,9 @@
       deleteAfterSeconds: f.deleteAfterSeconds,
       embedTitle: f.embedTitle.trim() || null,
       embedDescription: f.embedDescription.trim() || null,
-      embedColor: color
+      embedColor: color,
+      ideaChannelId: f.ideaChannelId ? BigInt(f.ideaChannelId) : null,
+      useAi: f.useAi
     };
   }
 
@@ -161,7 +169,7 @@
     void autoSave.flush(SAVE_KEY);
   }
 
-  function toggle(key: "useSelfAssignable" | "useRoleMenus" | "useReactionRoles" | "useOnboarding" | "replyWhenNotAssignable", value: boolean) {
+  function toggle(key: "useSelfAssignable" | "useRoleMenus" | "useReactionRoles" | "useOnboarding" | "replyWhenNotAssignable" | "useAi", value: boolean) {
     if (!form) return;
     form[key] = value;
     saveNow();
@@ -315,6 +323,33 @@
           colors={$colorStore}
           onchange={(v) => toggle("replyWhenNotAssignable", v)}
         />
+
+        {#if form.aiAvailable}
+          <ToggleRow
+            checked={form.useAi}
+            title={m.roleRequests.aiLabel()}
+            subtitle={m.roleRequests.aiHint()}
+            colors={$colorStore}
+            onchange={(v) => toggle("useAi", v)}
+          />
+        {/if}
+
+        <SettingField label={m.roleRequests.ideaChannelLabel()} hint={m.roleRequests.ideaChannelHint()} id="rr-ideas">
+          <DiscordSelector
+            id="rr-ideas"
+            type="channel"
+            options={channelOptions}
+            selected={form.ideaChannelId}
+            placeholder={m.common.noChannel()}
+            ariaLabel={m.roleRequests.ideaChannelLabel()}
+            onchange={({ selected }) => {
+              if (form) {
+                form.ideaChannelId = typeof selected === "string" ? selected : null;
+                saveNow();
+              }
+            }}
+          />
+        </SettingField>
       </PluginCard>
 
       <PluginCard title={m.roleRequests.limitsTitle()}>
