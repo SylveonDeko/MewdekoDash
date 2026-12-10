@@ -91,15 +91,19 @@
   async function save(role: RoleRequestRole, next: string[]) {
     if (!$currentGuild?.id) return;
     const previous = [...role.keywords];
-    role.keywords = next;
+    setKeywords(role.roleId, next);
     try {
       const saved = await roleRequestsApi.setKeywords($currentGuild.id, role.roleId, next);
-      role.keywords = saved.keywords;
+      setKeywords(role.roleId, [...saved.keywords]);
     } catch (err) {
       logger.error("Failed to save role request keywords", err);
-      role.keywords = previous;
+      setKeywords(role.roleId, previous);
       notify(m.roleRequests.errorKeywords());
     }
+  }
+
+  function setKeywords(roleId: bigint, keywords: string[]) {
+    roles = roles.map((r) => (String(r.roleId) === String(roleId) ? { ...r, keywords } : r));
   }
 
   function addDraft(role: RoleRequestRole) {
