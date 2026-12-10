@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /owner
+Disallow: /me
+Disallow: /wizard
+Disallow: /translate
+Disallow: /custom-bot
+Disallow: /delete-account
+Disallow: /api/
+
+Sitemap: https://mewdeko.tech/sitemap.xml

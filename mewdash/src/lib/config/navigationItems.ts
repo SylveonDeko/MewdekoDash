@@ -351,7 +351,16 @@ export const allDashboardFeatures: NavigationItem[] = [
     category: "Actions",
     categoryLabel: m.features.categoryActions,
     description: m.features.utilityDescription,
-    keywords: ["alias", "quote", "autopublish", "publish", "stream role", "ai", "chatbot", "nsfw", "role monitor"],
+    keywords: ["alias", "quote", "autopublish", "publish", "stream role", "nsfw", "role monitor"],
+  },
+  {
+    label: m.features.aiName,
+    icon: "fa-utility-duo fa-regular fa-microchip",
+    href: "/dashboard/ai",
+    category: "Actions",
+    categoryLabel: m.features.categoryActions,
+    description: m.features.aiDescription,
+    keywords: ["ai", "assistant", "chatbot", "support", "claude", "gpt", "anthropic", "openai"],
   },
   {
     label: m.features.categoryModeration,
@@ -653,6 +662,13 @@ export const ownerFeatures: NavigationItem[] = [
 export const allFeatures: NavigationItem[] = [...allDashboardFeatures, ...ownerFeatures];
 
 /**
+ * The address that opens one tab of a dashboard page.
+ */
+export function tabHref(basePath: string, tabId: string): string {
+  return `${basePath}?tab=${encodeURIComponent(tabId)}`;
+}
+
+/**
  * A task group in the sidebar and the dashboard home tabs.
  */
 export interface NavigationGroup {
@@ -686,6 +702,7 @@ export const navigationGroups: NavigationGroup[] = [
     hrefs: [
       "/dashboard/chat-triggers",
       "/dashboard/automations",
+      "/dashboard/ai",
       "/dashboard/globallist",
       "/dashboard/tickets",
       "/dashboard/forms",

@@ -12,7 +12,7 @@
   import PluginCard from "$lib/components/plugin/PluginCard.svelte";
   import SettingField from "$lib/components/forms/SettingField.svelte";
   import ToggleRow from "$lib/components/forms/ToggleRow.svelte";
-  import { errorText, type Named, type TabProps } from "./utilityModel";
+  import { errorText, type Named, type TabProps } from "../../utility/components/utilityModel";
 
   interface Props extends TabProps {
     channels: Named[];
@@ -302,7 +302,7 @@
       ></textarea>
     </SettingField>
 
-    <SettingField label={m.utility.aiTranscriptChannel()} id="ai-transcript">
+    <SettingField label={m.utility.aiTranscriptChannel()} hint={m.utility.aiTranscriptHint()} id="ai-transcript">
       <DiscordSelector
         type="channel"
         options={channels}

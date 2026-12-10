@@ -1,5 +1,5 @@
 {
-  "ai_hint": "Uses the Anthropic model from your AI chat settings",
+  "ai_hint": "Messages that mention roles go to the Anthropic model from your AI chat settings. Members can opt out.",
   "ai_label": "Use AI when a member describes a role without naming it",
   "backoff_seconds_label": "Ignore for (seconds)",
   "backoff_threshold_hint": "0 turns backoff off",

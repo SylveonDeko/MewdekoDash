@@ -130,7 +130,6 @@
         name="description" />
   <meta content={m.home.landingMetaKeywords()}
         name="keywords" />
-  <link href="https://mewdeko.tech/" rel="canonical" />
 
   <!-- JSON-LD Structured Data -->
   {@html `<script type="application/ld+json">

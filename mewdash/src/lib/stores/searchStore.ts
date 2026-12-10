@@ -1,7 +1,7 @@
 // lib/stores/searchStore.ts
 import { writable } from 'svelte/store';
 import { m } from '$lib/i18n';
-import { allFeatures, type NavigationItem, categoryLabel } from "$lib/config/navigationItems";
+import { allFeatures, type NavigationItem, categoryLabel, tabHref } from "$lib/config/navigationItems";
 import dashboardTabIndex from '$lib/config/dashboardTabIndex.json';
 
 export interface SearchableItem {
@@ -165,7 +165,7 @@ function buildPageTabSearchItems(): SearchableItem[] {
     title: tab.label,
     description: m.layout.searchTabInFeature({ tab: tab.label, feature: feature.label() }),
     type: 'setting' as const,
-    path: `${basePath}#${tab.id}`,
+    path: tabHref(basePath, tab.id),
     tab: tabForCategory[feature.category],
     icon: `fa-solid ${tab.icon}`,
     keywords: [tab.label.toLowerCase(), feature.label().toLowerCase(), ...(feature.keywords ?? [])],
@@ -207,7 +207,7 @@ export function registerTabFeatures(
       title: tab.label,
       description: m.layout.searchTabSettingsForPage({ tab: tab.label, page: pageTitle }),
       type: 'setting',
-      path: `${basePath}#${tab.id}`,
+      path: tabHref(basePath, tab.id),
       tab: category.toLowerCase(),
       icon: `fa-solid ${tab.icon}`,
       keywords: [tab.label.toLowerCase(), pageTitle.toLowerCase()],
@@ -224,7 +224,7 @@ export function registerTabFeatures(
       title: subTab.label,
       description: m.layout.searchSubTabInTab({ subTab: subTab.label, tab: parentTab?.label || m.common.settings() }),
       type: 'setting',
-      path: `${basePath}#${subTab.id}`,
+      path: tabHref(basePath, subTab.parentTab),
       tab: category.toLowerCase(),
       icon: `fa-solid ${subTab.icon || parentTab?.icon}`,
       keywords: [subTab.label.toLowerCase(), parentTab?.label.toLowerCase() || '', pageTitle.toLowerCase()].filter(Boolean),

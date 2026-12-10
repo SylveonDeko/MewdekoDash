@@ -362,11 +362,6 @@
         "icon": "fa-video"
       },
       {
-        "id": "ai",
-        "label": "AI assistant",
-        "icon": "fa-robot"
-      },
-      {
         "id": "nsfw",
         "label": "NSFW filter",
         "icon": "fa-eye-slash"

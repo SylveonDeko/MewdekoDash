@@ -43,6 +43,7 @@ const sectionsByHref: Record<string, string[]> = {
   "/dashboard/automod": ["Protection", "Filter", "AutoMod"],
   "/dashboard/polls": ["Poll"],
   "/dashboard/utility": ["Utility", "Guild"],
+  "/dashboard/ai": ["Utility", "Guild"],
   "/dashboard/music": ["Music"],
   "/dashboard/patreon": ["Patreon"],
   "/dashboard/channel-messages": ["Repeaters", "Stickies", "AutoReactions"],

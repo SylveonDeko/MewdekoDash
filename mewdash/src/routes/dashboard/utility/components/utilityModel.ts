@@ -1,6 +1,6 @@
 export type Named = { id: string; name: string };
 
-export const TABS = ["aliases", "quotes", "autopublish", "streamrole", "ai", "nsfw", "rolemonitor"] as const;
+export const TABS = ["aliases", "quotes", "autopublish", "streamrole", "nsfw", "rolemonitor"] as const;
 export type TabId = (typeof TABS)[number];
 
 export interface TabProps {

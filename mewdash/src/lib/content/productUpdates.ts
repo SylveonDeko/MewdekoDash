@@ -10,6 +10,78 @@ export type ProductUpdate = {
 // Keep the newest public update first. The landing page intentionally features one item at a time.
 export const productUpdates: ProductUpdate[] = [
   {
+    id: "ai-assistant",
+    label: "New page",
+    title: "An AI assistant that looks things up",
+    summary: "It searches the channels you choose and reads your help pages before it answers.",
+    href: "/dashboard/ai",
+    action: "Set up the assistant"
+  },
+  {
+    id: "role-requests",
+    label: "New in roles",
+    title: "Members ask for a role in chat",
+    summary: "Mewdeko offers the role with a button and can list the roles a member can pick.",
+    href: "/dashboard/roles?tab=requests",
+    action: "Turn on requests"
+  },
+  {
+    id: "setup-checklist",
+    label: "New on the home page",
+    title: "A checklist for setting up",
+    summary: "The dashboard home shows what is left to set up, and you can close it when you are done.",
+    href: "/dashboard",
+    action: "See the checklist"
+  },
+  {
+    id: "log-routes",
+    label: "New in logging",
+    title: "Send logs where they belong",
+    summary: "Logs about a channel or category can go to their own log channel.",
+    href: "/dashboard/logging",
+    action: "Add a route"
+  },
+  {
+    id: "stream-end-switch",
+    label: "New setting",
+    title: "Skip the stream ended post",
+    summary: "Turn off the post Mewdeko sends when a Twitch stream ends.",
+    href: "/dashboard/alerts",
+    action: "Open alerts"
+  },
+  {
+    id: "trigger-embed-matching",
+    label: "New in chat triggers",
+    title: "Triggers that read embeds",
+    summary: "A trigger can match the text inside a message's embeds.",
+    href: "/dashboard/chat-triggers",
+    action: "Open chat triggers"
+  },
+  {
+    id: "ticket-messages",
+    label: "New in tickets",
+    title: "Your own ticket log and transcript messages",
+    summary: "Write the messages Mewdeko posts for a ticket's log and its transcript.",
+    href: "/dashboard/tickets",
+    action: "Edit the messages"
+  },
+  {
+    id: "form-pictures-reviewers",
+    label: "New in forms",
+    title: "Picture questions and reviewer roles",
+    summary: "A question can ask for a picture, and reviewer roles decide who accepts a response.",
+    href: "/dashboard/forms",
+    action: "Open forms"
+  },
+  {
+    id: "embed-pictures",
+    label: "New in embeds",
+    title: "Upload pictures to an embed",
+    summary: "Add a picture from your device in the embed builder.",
+    href: "/dashboard/embedbuilder",
+    action: "Open the embed builder"
+  },
+  {
     id: "welcome-cards",
     label: "New setting",
     title: "Cards on welcome messages",

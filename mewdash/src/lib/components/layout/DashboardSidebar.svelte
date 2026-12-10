@@ -9,7 +9,8 @@
   import { colorStore } from "$lib/stores/colorStore";
   import { currentGuild } from "$lib/stores/currentGuild";
   import { currentInstance } from "$lib/stores/instanceStore";
-  import { groupFeatures, navigationGroups } from "$lib/config/navigationItems";
+  import { allDashboardFeatures, groupFeatures, navigationGroups, tabHref } from "$lib/config/navigationItems";
+  import dashboardTabIndex from "$lib/config/dashboardTabIndex.json";
   import { featureSlug, featureStatus } from "$lib/stores/featureStatusStore";
   import { type BotInstance, clientApi, instanceManagementApi, ownershipApi } from "$lib/api/index";
   import { userStore } from "$lib/stores/userStore";
@@ -93,6 +94,25 @@
   });
 
   let matchCount = $derived(filteredGroups.reduce((total, entry) => total + entry.features.length, 0));
+
+  /**
+   * Tabs inside pages that match the search box, so a setting that has no sidebar entry of its own is
+   * still found here.
+   */
+  let tabMatches = $derived.by(() => {
+    if (!searchTerm.trim()) return [];
+
+    return Object.entries(dashboardTabIndex as Record<string, { tabs: Array<{ id: string; label: string }> }>)
+      .flatMap(([basePath, entry]) => {
+        const feature = allDashboardFeatures.find(item => item.href === basePath);
+        if (!feature || feature.href === "/dashboard/access") return [];
+
+        return entry.tabs
+          .map(tab => ({ href: tabHref(basePath, tab.id), label: tab.label, feature }))
+          .filter(tab => matchesSearchTerms({ title: tab.label, description: "", category: "", keywords: [] }, searchTerm));
+      })
+      .slice(0, 8);
+  });
 
   function isGroupOpen(id: string): boolean {
     return collapsed || !!searchTerm.trim() || !closedGroups.includes(id);
@@ -793,9 +813,33 @@
         {/each}
         {/if}
       {/each}
+
+      {#if tabMatches.length > 0 && !collapsed}
+        <div class="px-3 pt-2 pb-0.5 text-[11px] font-semibold" style="color: {$colorStore.muted};">
+          {m.layout.sidebarInsidePages()}
+        </div>
+        {#each tabMatches as tab (tab.href)}
+          <a
+            href={noGuild ? undefined : tab.href}
+            class="flex items-center gap-3 px-3 py-2 max-lg:py-3 rounded-xl transition-colors duration-200"
+            class:opacity-40={noGuild}
+            class:pointer-events-none={noGuild}
+            style="color: {$colorStore.muted};"
+            aria-disabled={noGuild}
+          >
+            <i class="{tab.feature.icon} text-sm shrink-0"
+               style="--fa-primary-color: {$colorStore.muted}; --fa-secondary-color: {$colorStore.muted}; --fa-secondary-opacity: 0.3; width: 20px; text-align: center;"
+               aria-hidden="true"></i>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[15px] max-lg:text-base truncate" style="color: {$colorStore.text};">{tab.label}</span>
+              <span class="block text-xs truncate">{tab.feature.label()}</span>
+            </span>
+          </a>
+        {/each}
+      {/if}
     </div>
 
-    {#if searchTerm && matchCount === 0}
+    {#if searchTerm && matchCount === 0 && tabMatches.length === 0}
       <div class="px-4 py-8 text-center">
         <i class="fa-solid fa-search text-2xl mb-2 block" style="color: {$colorStore.muted}; opacity: 0.3;"></i>
         <p class="text-xs" style="color: {$colorStore.muted};">{m.layout.sidebarNoFeaturesMatch({ term: searchTerm })}</p>

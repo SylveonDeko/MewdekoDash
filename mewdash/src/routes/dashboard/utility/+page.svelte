@@ -4,7 +4,6 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import { fade } from "svelte/transition";
-  import type { PageData } from "./$types";
   import { clientApi } from "$lib/api/index.ts";
   import { currentGuild } from "$lib/stores/currentGuild.ts";
   import { currentInstance } from "$lib/stores/instanceStore.ts";
@@ -17,18 +16,10 @@
   import QuotesTab from "./components/QuotesTab.svelte";
   import AutoPublishTab from "./components/AutoPublishTab.svelte";
   import StreamRoleTab from "./components/StreamRoleTab.svelte";
-  import AiTab from "./components/AiTab.svelte";
   import NsfwTab from "./components/NsfwTab.svelte";
   import RoleMonitorTab from "./components/RoleMonitorTab.svelte";
   import { TABS, errorText, type Named, type TabId } from "./components/utilityModel";
 
-  interface Props {
-    data: PageData;
-  }
-
-  let { data }: Props = $props();
-
-  let channels: Named[] = $state([]);
   let newsChannels: Named[] = $state([]);
   let roles: Named[] = $state([]);
   let members: Named[] = $state([]);
@@ -53,7 +44,6 @@
     { id: "quotes", label: m.common.quotes(), icon: "fa-quote-left" },
     { id: "autopublish", label: m.utility.tabAutopublish(), icon: "fa-bullhorn" },
     { id: "streamrole", label: m.utility.tabStreamrole(), icon: "fa-video" },
-    { id: "ai", label: m.utility.tabAi(), icon: "fa-robot" },
     { id: "nsfw", label: m.utility.tabNsfw(), icon: "fa-eye-slash" },
     { id: "rolemonitor", label: m.utility.rmCardTitle(), icon: "fa-user-shield" }
   ]);
@@ -78,7 +68,6 @@
 
   async function loadGuildData(id: bigint) {
     const results = await Promise.allSettled([
-      clientApi.getTextChannels(id).then((value) => (channels = value.map((x) => ({ id: String(x.id), name: x.name })))),
       clientApi.getChannelsByType(id, 5).then((value) => (newsChannels = value.map((x) => ({ id: String(x.id), name: x.name })))),
       clientApi.getRoles(id).then((value) => (roles = value.map((x) => ({ id: String(x.id), name: x.name })))),
       clientApi.getMembers(id).then(
@@ -94,6 +83,10 @@
   }
 
   $effect(() => {
+    if (page.url.searchParams.get("tab") === "ai") {
+      void goto("/dashboard/ai", { replaceState: true });
+      return;
+    }
     if (!$currentGuild) {
       void goto("/dashboard");
       return;
@@ -154,8 +147,6 @@
         <AutoPublishTab {...shared} {newsChannels} {members} />
       {:else if tab === "streamrole"}
         <StreamRoleTab {...shared} {roles} {members} {autoSave} />
-      {:else if tab === "ai"}
-        <AiTab {...shared} {channels} {autoSave} user={data.user} />
       {:else if tab === "nsfw"}
         <NsfwTab {...shared} />
       {:else}

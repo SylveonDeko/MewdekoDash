@@ -9031,6 +9031,10 @@ export const m = {
     afkDescription: () => t("features", "afk_description", "Away from keyboard notifications"),
     /** AFK */
     afkName: () => t("features", "afk_name", "AFK"),
+    /** Answer members' questions with your own AI model */
+    aiDescription: () => t("features", "ai_description", "Answer members' questions with your own AI model"),
+    /** AI assistant */
+    aiName: () => t("features", "ai_name", "AI assistant"),
     /** Twitch, stream go-live posts, feeds and free games */
     alertsDescription: () => t("features", "alerts_description", "Twitch, stream go-live posts, feeds and free games"),
     /** Fleet telemetry, commands, events, errors, growth and alerts */
@@ -9349,8 +9353,8 @@ export const m = {
     twitchDescription: () => t("features", "twitch_description", "Chat bot for your own Twitch channel, with commands, timers and events"),
     /** Twitch */
     twitchName: () => t("features", "twitch_name", "Twitch"),
-    /** Aliases, quotes, auto publish, stream roles, AI, NSFW filters */
-    utilityDescription: () => t("features", "utility_description", "Aliases, quotes, auto publish, stream roles, AI, NSFW filters"),
+    /** Aliases, quotes, auto publish, stream roles, NSFW filters */
+    utilityDescription: () => t("features", "utility_description", "Aliases, quotes, auto publish, stream roles, NSFW filters"),
     /** Utilities */
     utilityName: () => t("features", "utility_name", "Utilities"),
     /** Voting and polls */
@@ -12617,6 +12621,8 @@ export const m = {
     sidebarExpandTooltip: () => t("layout", "sidebar_expand_tooltip", "Expand sidebar (Ctrl+B)"),
     /** Feature navigation */
     sidebarFeatureNavAria: () => t("layout", "sidebar_feature_nav_aria", "Feature navigation"),
+    /** Inside pages */
+    sidebarInsidePages: () => t("layout", "sidebar_inside_pages", "Inside pages"),
     /** Logout */
     sidebarLogout: () => t("layout", "sidebar_logout", "Logout"),
     /** No features match "{term}" */
@@ -12658,7 +12664,7 @@ export const m = {
     /** Activity in a server: message counts, voice time, XP, the invite you joined with, when ... */
     privacyActivityInAServerMessage: () => t("legal", "privacy_activity_in_a_server_message", "Activity in a server: message counts, voice time, XP, the invite you joined with, when you joined or left, and the roles you held when you left, so they can be restored if you return"),
     /** AI chat: messages sent in a channel a server has set up for AI chat, kept as conversati... */
-    privacyAiChatMessagesSentIn: () => t("legal", "privacy_ai_chat_messages_sent_in", "AI chat: messages sent in a channel a server has set up for AI chat, kept as conversation history until you clear it by sending \"deletesession\" in that channel."),
+    privacyAiChatMessagesSentIn: () => t("legal", "privacy_ai_chat_messages_sent_in", "AI chat: messages sent in a channel a server has set up for AI chat, kept as conversation history for up to one hour after your last message. You can clear it sooner by sending \"deletesession\" in that channel or with the /utility ai privacy command."),
     /** Changes to our privacy policy */
     privacyChangesToOurPrivacyPolicy: () => t("legal", "privacy_changes_to_our_privacy_policy", "Changes to our privacy policy"),
     /** Data belonging to a Discord server, such as XP levels, warnings, suggestions, starboard... */
@@ -12682,7 +12688,7 @@ export const m = {
     /** How will we use your data? */
     privacyHowWillWeUseYour: () => t("legal", "privacy_how_will_we_use_your", "How will we use your data?"),
     /** If a server sets up AI chat, the messages sent in that server's AI chat channel, along ... */
-    privacyIfAServerSetsUp: () => t("legal", "privacy_if_a_server_sets_up", "If a server sets up AI chat, the messages sent in that server's AI chat channel, along with recent conversation history, are sent to the AI provider that server chose (OpenAI, Groq or Anthropic) using that server's own account with the provider. That provider's privacy policy applies to what it receives."),
+    privacyIfAServerSetsUp: () => t("legal", "privacy_if_a_server_sets_up", "If a server sets up AI chat, the messages sent in that server's AI chat channel, along with recent conversation history, are sent to the AI provider that server chose (OpenAI, Groq or Anthropic) using that server's own account with the provider. That provider's privacy policy applies to what it receives. A server can also let the assistant search past messages in channels it picks, and matching messages are sent to the provider the same way. A server that turns on AI for role requests sends chat messages that mention roles to its provider. The /utility ai privacy command keeps your messages out of both, in every server. A server can have a copy of each AI chat question and answer posted to a staff channel, and every reply says so when it does."),
     /** If you have any questions about Mewdeko's privacy policy, the data we hold on you, or y... */
     privacyIfYouHaveAnyQuestions: (p: { email: P }) => t("legal", "privacy_if_you_have_any_questions", "If you have any questions about Mewdeko's privacy policy, the data we hold on you, or you would like to exercise one of your data protection rights, please do not hesitate to contact us at our email: {email}", p),
     /** If you make a request, we have one month to respond to you. If you would like to exerci... */
@@ -17707,8 +17713,8 @@ export const m = {
     warnBotManageRoles: () => t("role-menus", "warn_bot_manage_roles", "The bot needs Manage Roles to give out roles"),
   },
   roleRequests: {
-    /** Uses the Anthropic model from your AI chat settings */
-    aiHint: () => t("role-requests", "ai_hint", "Uses the Anthropic model from your AI chat settings"),
+    /** Messages that mention roles go to the Anthropic model from your AI chat settings. Membe... */
+    aiHint: () => t("role-requests", "ai_hint", "Messages that mention roles go to the Anthropic model from your AI chat settings. Members can opt out."),
     /** Use AI when a member describes a role without naming it */
     aiLabel: () => t("role-requests", "ai_label", "Use AI when a member describes a role without naming it"),
     /** Ignore for (seconds) */
@@ -21163,8 +21169,8 @@ export const m = {
     aiSaveFailed: () => t("utility", "ai_save_failed", "Failed to save AI settings"),
     /** Channels it can search */
     aiSearchChannels: () => t("utility", "ai_search_channels", "Channels it can search"),
-    /** Members only get results from channels they can see. */
-    aiSearchChannelsHint: () => t("utility", "ai_search_channels_hint", "Members only get results from channels they can see."),
+    /** Matching messages go to your AI provider. Members only get results from channels they c... */
+    aiSearchChannelsHint: () => t("utility", "ai_search_channels_hint", "Matching messages go to your AI provider. Members only get results from channels they can see, and anyone can opt out."),
     /** Sites it can read */
     aiSites: () => t("utility", "ai_sites", "Sites it can read"),
     /** One per line, like docs.example.com */
@@ -21175,6 +21181,8 @@ export const m = {
     aiSystemPromptPlaceholder: () => t("utility", "ai_system_prompt_placeholder", "You are a helpful assistant for this community..."),
     /** Staff copy of each chat */
     aiTranscriptChannel: () => t("utility", "ai_transcript_channel", "Staff copy of each chat"),
+    /** Every reply tells the member that staff can see the conversation. */
+    aiTranscriptHint: () => t("utility", "ai_transcript_hint", "Every reply tells the member that staff can see the conversation."),
     /** Allow web search */
     aiWebSearch: () => t("utility", "ai_web_search", "Allow web search"),
     /** Respond through a webhook for a custom name and avatar */
@@ -21261,8 +21269,8 @@ export const m = {
     nsfwTagPlaceholder: () => t("utility", "nsfw_tag_placeholder", "Tag to block, e.g. gore"),
     /** Unblock {tag} */
     nsfwUnblockAria: (p: { tag: P }) => t("utility", "nsfw_unblock_aria", "Unblock {tag}", p),
-    /** Aliases, quotes, auto publish, stream roles, AI, and more */
-    pageSubtitle: () => t("utility", "page_subtitle", "Aliases, quotes, auto publish, stream roles, AI, and more"),
+    /** Aliases, quotes, auto publish, stream roles, and more */
+    pageSubtitle: () => t("utility", "page_subtitle", "Aliases, quotes, auto publish, stream roles, and more"),
     /** Manage Events */
     permManageEvents: () => t("utility", "perm_manage_events", "Manage Events"),
     /** Manage Threads */

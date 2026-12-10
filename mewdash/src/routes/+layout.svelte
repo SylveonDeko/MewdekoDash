@@ -178,6 +178,7 @@
   <meta content="@SylveonDeko" name="twitter:creator" />
   <meta content="SylveonDeko" name="author" />
   <meta content="index, follow" name="robots" />
+  <link href="https://mewdeko.tech{page.url.pathname.length > 1 ? page.url.pathname.replace(/\/$/, '') : '/'}" rel="canonical" />
 </svelte:head>
 
 {#if !page.url.pathname.startsWith("/dashboard") && !page.url.pathname.startsWith("/owner")}

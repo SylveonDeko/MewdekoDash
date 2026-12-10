@@ -80,6 +80,7 @@
   "sidebar_expand": "Expand sidebar",
   "sidebar_expand_tooltip": "Expand sidebar (Ctrl+B)",
   "sidebar_feature_nav_aria": "Feature navigation",
+  "sidebar_inside_pages": "Inside pages",
   "sidebar_logout": "Logout",
   "sidebar_no_features_match": "No features match \"{term}\"",
   "sidebar_no_server_selected": "No server selected",
