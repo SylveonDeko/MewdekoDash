@@ -83,6 +83,7 @@ export interface AiConfigResponse {
   searchChannelIds: bigint[];
   knowledgeSites: string[];
   transcriptChannelId: bigint;
+  abuseBlockEnabled: boolean;
   hasApiKey: boolean;
   apiKeyHint: string | null;
   customEmbed: string | null;
@@ -105,6 +106,7 @@ export interface AiConfigRequest {
   searchChannelIds?: bigint[] | null;
   knowledgeSites?: string[] | null;
   transcriptChannelId?: bigint | null;
+  abuseBlockEnabled?: boolean | null;
 }
 
 export interface AiModel {

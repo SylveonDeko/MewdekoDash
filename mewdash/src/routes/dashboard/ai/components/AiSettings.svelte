@@ -29,7 +29,8 @@
     | "webSearchEnabled"
     | "hideWebSearchMessages"
     | "searchChannelIds"
-    | "transcriptChannelId";
+    | "transcriptChannelId"
+    | "abuseBlockEnabled";
 
   let ai: AiConfigResponse | null = $state(null);
   let form = $state({
@@ -43,6 +44,7 @@
     searchChannelIds: [] as string[],
     knowledgeSites: "",
     transcriptChannelId: null as string | null,
+    abuseBlockEnabled: false,
     apiKey: "",
     webhookUrl: "",
     customEmbed: ""
@@ -82,6 +84,7 @@
           loaded.transcriptChannelId && loaded.transcriptChannelId.toString() !== "0"
             ? loaded.transcriptChannelId.toString()
             : null,
+        abuseBlockEnabled: loaded.abuseBlockEnabled,
         apiKey: "",
         webhookUrl: "",
         customEmbed: loaded.customEmbed ?? ""
@@ -112,6 +115,7 @@
         .map((site) => site.trim())
         .filter(Boolean),
       transcriptChannelId: form.transcriptChannelId ? BigInt(form.transcriptChannelId) : 0n,
+      abuseBlockEnabled: form.transcriptChannelId ? form.abuseBlockEnabled : false,
       apiKey: sentKey.trim() || null,
       webhookUrl: sentWebhook.trim() || null,
       customEmbed: embedChanged ? sentEmbed || "-" : null
@@ -313,6 +317,16 @@
         onchange={({ selected }) => saveNow("transcriptChannelId", typeof selected === "string" ? selected : null)}
       />
     </SettingField>
+
+    {#if form.transcriptChannelId && form.provider === AiProvider.Claude.toString()}
+      <ToggleRow
+        checked={form.abuseBlockEnabled}
+        title={m.utility.aiAbuseBlock()}
+        subtitle={m.utility.aiAbuseBlockHint()}
+        colors={$colorStore}
+        onchange={(value) => saveNow("abuseBlockEnabled", value)}
+      />
+    {/if}
   </PluginCard>
 
   {#if form.provider === AiProvider.Claude.toString()}

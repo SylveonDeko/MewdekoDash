@@ -1,4 +1,6 @@
 {
+  "ai_abuse_block": "Let the assistant block abusers",
+  "ai_abuse_block_hint": "After a warning, it can stop answering a member who keeps abusing it. Each block is logged in the staff channel with an unblock button, and staff are never blocked.",
   "ai_api_key": "API key",
   "ai_api_key_hidden": "hidden",
   "ai_api_key_placeholder": "Paste your provider API key",

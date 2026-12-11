@@ -21121,6 +21121,10 @@ export const m = {
     timerSummary: (p: { chat: P; interval: P; last: P; online: P; order: P }) => t("twitch", "timer_summary", "every {interval}m, min chat {chat}, {online}, {order}, last sent {last}", p),
   },
   utility: {
+    /** Let the assistant block abusers */
+    aiAbuseBlock: () => t("utility", "ai_abuse_block", "Let the assistant block abusers"),
+    /** After a warning, it can stop answering a member who keeps abusing it. Each block is log... */
+    aiAbuseBlockHint: () => t("utility", "ai_abuse_block_hint", "After a warning, it can stop answering a member who keeps abusing it. Each block is logged in the staff channel with an unblock button, and staff are never blocked."),
     /** API key */
     aiApiKey: () => t("utility", "ai_api_key", "API key"),
     /** hidden */
