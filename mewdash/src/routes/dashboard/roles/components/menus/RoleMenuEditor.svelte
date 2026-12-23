@@ -48,6 +48,7 @@
   interface Props {
     /** The menu being edited, or null for a new menu */
     menu: RoleMenu | null;
+    duplicateFrom?: RoleMenu | null;
     /** Channels, roles, emojis, and limits from the bot */
     lookups: RoleMenuLookups | null;
     /** The signed in user, for previews */
@@ -68,6 +69,7 @@
 
   let {
     menu,
+    duplicateFrom = null,
     lookups,
     user = null,
     groups = [],
@@ -120,7 +122,7 @@
    * @param source The menu being edited, or null
    * @param known The lookups, used to drop a channel that no longer exists
    */
-  function createDraft(source: RoleMenu | null, known: RoleMenuLookups | null): MenuDraft {
+  function createDraft(source: RoleMenu | null, known: RoleMenuLookups | null, isCopy = false): MenuDraft {
     if (!source) {
       return {
         name: "",
@@ -146,8 +148,12 @@
     const channelId = source.channelId.toString();
     const channelExists = !known || known.channels.some((c) => c.id.toString() === channelId);
 
+    const baseName = isCopy
+      ? m.roleMenus.menuCopyName({ name: source.name }).slice(0, NAME_LENGTH)
+      : source.name;
+
     return {
-      name: source.name,
+      name: baseName,
       channelId: channelExists ? channelId : null,
       message: parseMessageSource(source.message),
       style: source.style,
@@ -165,7 +171,7 @@
       replyMode: source.replyMode,
       options: source.options.map((o) => ({
         key: newOptionKey(),
-        id: o.id,
+        id: isCopy ? null : o.id,
         roleId: o.roleId.toString(),
         label: o.label ?? "",
         emoji: o.emoji ?? null,
@@ -206,12 +212,12 @@
     });
   }
 
-  let draft = $state<MenuDraft>(untrack(() => createDraft(menu, lookups)));
+  let draft = $state<MenuDraft>(untrack(() => createDraft(menu ?? duplicateFrom, lookups, duplicateFrom !== null)));
   const initialSnapshot = untrack(() => snapshot(draft));
   let saving = $state(false);
 
   $effect(() => {
-    dirty = snapshot(draft) !== initialSnapshot;
+    dirty = duplicateFrom !== null || snapshot(draft) !== initialSnapshot;
   });
 
   /** Channels the bot can post in, plus the selected one so the selector can show it. */
@@ -553,6 +559,9 @@
       {user}
       placeholder={m.roleMenus.editorMessagePlaceholder()}
     />
+    <p class="text-xs mt-2" style="color: {$colorStore.muted}">
+      {m.roleMenus.messageOptionsHint()}
+    </p>
   </PluginCard>
 
   <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">

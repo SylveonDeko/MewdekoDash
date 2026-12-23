@@ -37,9 +37,35 @@
   let { message, name, style, placeholder, mode, options, paused = false, user = null, guildId = null }: Props =
     $props();
 
-  /** The text and embeds shown above the dropdown or buttons. */
+  function formatOptionsLines(list: PreviewOption[]): string {
+    return list
+      .map((o) => `${o.emoji ? `${o.emoji} ` : ""}**${o.label}**${o.description ? `: ${o.description}` : ""}`)
+      .join("\n");
+  }
+
+  function replaceOptionsPlaceholder(text: string | undefined, list: PreviewOption[]): string {
+    if (!text) return "";
+    if (!/%rolemenu\.options%/i.test(text)) return text;
+    return text.replace(/%rolemenu\.options%/gi, formatOptionsLines(list));
+  }
+
   let parts = $derived.by(() => {
-    if (hasMessageContent(message)) return messageParts(message);
+    if (hasMessageContent(message)) {
+      const parsed = messageParts(message);
+      return {
+        content: replaceOptionsPlaceholder(parsed.content, options),
+        embeds: parsed.embeds.map((embed: any) => ({
+          ...embed,
+          description: embed.description ? replaceOptionsPlaceholder(embed.description, options) : embed.description,
+          fields: Array.isArray(embed.fields)
+            ? embed.fields.map((field: any) => ({
+                ...field,
+                value: field.value ? replaceOptionsPlaceholder(field.value, options) : field.value
+              }))
+            : embed.fields
+        }))
+      };
+    }
     return { content: "", embeds: [buildDefaultEmbed(name || DEFAULT_NAME, options)] };
   });
 

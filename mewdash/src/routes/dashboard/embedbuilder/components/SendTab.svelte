@@ -24,7 +24,16 @@
     canSend: boolean;
     hasValidationErrors: boolean;
     lastResult: SendEmbedResult | null;
+    lastResultEdited?: boolean;
     simple?: boolean;
+    mode?: "send" | "edit";
+    editTargetInput?: string;
+    loadingEditMessage?: boolean;
+    loadedEditTarget?: { channelId: string; channelName: string; messageId: string } | null;
+    canEdit?: boolean;
+    onloadedit?: () => void;
+    onclearedit?: () => void;
+    onedit?: () => void;
     onmanage: () => void;
     onsend: () => void;
   }
@@ -49,7 +58,16 @@
     canSend,
     hasValidationErrors,
     lastResult,
+    lastResultEdited = false,
     simple = false,
+    mode = $bindable("send"),
+    editTargetInput = $bindable(""),
+    loadingEditMessage = false,
+    loadedEditTarget = null,
+    canEdit = false,
+    onloadedit,
+    onclearedit,
+    onedit,
     onmanage,
     onsend
   }: Props = $props();
@@ -70,6 +88,67 @@
     <h3 class="text-base font-semibold" style="color: {$colorStore.text};">
       {m.embedbuilder.pageSendHeading({ server: guildName })}
     </h3>
+
+    <div class="flex flex-wrap gap-2" role="group">
+      <button
+        type="button"
+        aria-pressed={mode === "send"}
+        class="px-4 rounded-lg border text-sm font-medium min-h-[44px]"
+        style={chipStyle(mode === "send")}
+        onclick={() => (mode = "send")}
+      >
+        {m.embedbuilder.pageSendModeNew()}
+      </button>
+      <button
+        type="button"
+        aria-pressed={mode === "edit"}
+        class="px-4 rounded-lg border text-sm font-medium min-h-[44px]"
+        style={chipStyle(mode === "edit")}
+        onclick={() => (mode = "edit")}
+      >
+        {m.embedbuilder.pageSendModeEdit()}
+      </button>
+    </div>
+
+    {#if mode === "edit"}
+      <div class="space-y-2">
+        <span class="block text-sm font-medium" style="color: {$colorStore.text};">
+          {m.embedbuilder.pageEditTargetLabel()}
+        </span>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            class="flex-1 px-3 py-2 rounded-lg border min-h-[50px]"
+            style={inputStyle}
+            placeholder={m.embedbuilder.pageEditTargetPlaceholder()}
+            aria-label={m.embedbuilder.pageEditTargetLabel()}
+            bind:value={editTargetInput}
+          />
+          <button
+            type="button"
+            class="px-5 rounded-lg border text-sm font-medium min-h-[50px] shrink-0 disabled:opacity-50"
+            style="background: {$colorStore.primary}15; border-color: {$colorStore.primary}30; color: {$colorStore.text};"
+            disabled={loadingEditMessage || !editTargetInput.trim()}
+            onclick={() => onloadedit?.()}
+          >
+            {loadingEditMessage ? m.embedbuilder.pageEditLoading() : m.embedbuilder.pageEditLoadButton()}
+          </button>
+        </div>
+        {#if loadedEditTarget}
+          <div class="flex items-center justify-between gap-2 p-3 rounded-lg border text-sm" style="background: {$colorStore.primary}08; border-color: {$colorStore.primary}20; color: {$colorStore.text};">
+            <span class="truncate">{m.embedbuilder.pageEditLoaded({ id: loadedEditTarget.messageId, channel: loadedEditTarget.channelName })}</span>
+            <button
+              type="button"
+              class="text-xs underline shrink-0"
+              style="color: {$colorStore.muted};"
+              onclick={() => onclearedit?.()}
+            >
+              {m.embedbuilder.pageEditClear()}
+            </button>
+          </div>
+        {/if}
+      </div>
+    {/if}
 
     <div class="space-y-2">
       <span class="block text-sm font-medium" style="color: {$colorStore.text};">{m.common.channel()}</span>
@@ -123,6 +202,7 @@
         {/if}
       </div>
 
+      {#if mode === "send"}
       <div class="p-4 rounded-lg border space-y-3" style="background: {$colorStore.primary}08; border-color: {$colorStore.primary}20;">
         <label class="flex items-center gap-3 text-sm min-h-[44px]" style="color: {$colorStore.text};">
           <input type="checkbox" class="size-5" bind:checked={sendAsWebhook} disabled={!webhookAvailable} />
@@ -215,19 +295,34 @@
           {/if}
         {/if}
       </div>
+      {/if}
     {/if}
 
-    <button
-      type="button"
-      aria-label={m.embedbuilder.pageSendButton()}
-      class="w-full px-4 py-2 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50 min-h-[50px]"
-      style="background: {$colorStore.primary}; color: {$colorStore.onPrimary};"
-      disabled={!canSend}
-      onclick={onsend}
-    >
-      <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-      {sending ? m.common.sending() : m.embedbuilder.pageSendButton()}
-    </button>
+    {#if mode === "edit"}
+      <button
+        type="button"
+        aria-label={m.embedbuilder.pageEditSaveButton()}
+        class="w-full px-4 py-2 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50 min-h-[50px]"
+        style="background: {$colorStore.primary}; color: {$colorStore.onPrimary};"
+        disabled={!canEdit}
+        onclick={() => onedit?.()}
+      >
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+        {sending ? m.embedbuilder.pageEditSaving() : m.embedbuilder.pageEditSaveButton()}
+      </button>
+    {:else}
+      <button
+        type="button"
+        aria-label={m.embedbuilder.pageSendButton()}
+        class="w-full px-4 py-2 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50 min-h-[50px]"
+        style="background: {$colorStore.primary}; color: {$colorStore.onPrimary};"
+        disabled={!canSend}
+        onclick={onsend}
+      >
+        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+        {sending ? m.common.sending() : m.embedbuilder.pageSendButton()}
+      </button>
+    {/if}
 
     {#if hasValidationErrors}
       <p class="text-sm" style="color: #ED4245;">{m.embedbuilder.pageSendBlockedByErrors()}</p>
@@ -235,11 +330,15 @@
 
     {#if lastResult}
       <div class="p-3 rounded-lg border text-sm" style="background: {$colorStore.primary}08; border-color: {$colorStore.primary}20; color: {$colorStore.text};">
-        {lastResult.personaName
-          ? m.embedbuilder.pageSendResultPersona({ channel: lastResult.channelName, persona: lastResult.personaName })
-          : lastResult.sentViaWebhook
-            ? m.embedbuilder.pageSendResultWebhook({ channel: lastResult.channelName })
-            : m.embedbuilder.pageSendResultBot({ channel: lastResult.channelName })}
+        {#if lastResultEdited}
+          {m.embedbuilder.pageEditResult({ channel: lastResult.channelName })}
+        {:else}
+          {lastResult.personaName
+            ? m.embedbuilder.pageSendResultPersona({ channel: lastResult.channelName, persona: lastResult.personaName })
+            : lastResult.sentViaWebhook
+              ? m.embedbuilder.pageSendResultWebhook({ channel: lastResult.channelName })
+              : m.embedbuilder.pageSendResultBot({ channel: lastResult.channelName })}
+        {/if}
         <a class="underline" href={lastResult.messageLink} rel="noopener noreferrer" style="color: {$colorStore.text};" target="_blank">
           {m.embedbuilder.pageSendJump()}
         </a>

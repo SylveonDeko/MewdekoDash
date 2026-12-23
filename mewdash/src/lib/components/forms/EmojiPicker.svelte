@@ -20,6 +20,7 @@
 
 <script lang="ts">
   import { colorStore } from "$lib/stores/colorStore";
+  import { currentGuild } from "$lib/stores/currentGuild";
   import { fly } from "svelte/transition";
   import reducedMotion from "$lib/reducedMotion";
   import Portal from "$lib/components/ui/Portal.svelte";
@@ -72,8 +73,9 @@
   let containerRef: HTMLDivElement = $state()!;
   let dropdownId = `emoji-dropdown-${Math.random().toString(36).substring(2, 9)}`;
   let isMobile = $state(false);
-  let activeTab = $state<"discord" | "unicode">("discord"); // Tab state
-  let dropdownPosition = $state<"below" | "above">("below"); // Dropdown position
+  let activeTab = $state<"discord" | "unicode">("discord");
+  let sortOrder = $state<"az" | "za" | "default">("az");
+  let dropdownPosition = $state<"below" | "above">("below");
   let scrollContainerRef: HTMLElement = $state()!;
   let isLoadingTab = $state(false);
 
@@ -167,23 +169,48 @@
     }
   });
 
-  // Get all emojis - render everything, let browser optimize with content-visibility
+  function sortEmojiList<T extends { name: string }>(list: T[]): T[] {
+    if (sortOrder === "default") return list;
+    const dir = sortOrder === "az" ? 1 : -1;
+    return [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) * dir);
+  }
+
+  function cycleSortOrder() {
+    sortOrder = sortOrder === "az" ? "za" : sortOrder === "za" ? "default" : "az";
+  }
+
+  let sortLabel = $derived(
+    sortOrder === "az"
+      ? m.widgets.emojiSortAz()
+      : sortOrder === "za"
+        ? m.widgets.emojiSortZa()
+        : m.widgets.emojiSortDefault()
+  );
+
+  let sortIcon = $derived(
+    sortOrder === "az"
+      ? "fa-arrow-down-a-z"
+      : sortOrder === "za"
+        ? "fa-arrow-up-z-a"
+        : "fa-bars-staggered"
+  );
+
   let unicodeEmojis = $derived(
     activeTab === "unicode" && showUnicodeEmojis && isOpen
-      ? unicodeEmojiStore.search(searchTerm)
+      ? sortEmojiList(unicodeEmojiStore.search(searchTerm))
       : []
   );
 
-  // Filter emojis based on search - render all, browser optimizes
   let filteredEmojis = $derived(
-    searchable && searchTerm && activeTab === "discord"
-      ? allEmojis.filter(emoji =>
-        emoji.name.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      : activeTab === "discord" ? allEmojis : []
+    activeTab === "discord"
+      ? sortEmojiList(
+          searchable && searchTerm
+            ? allEmojis.filter(emoji => emoji.name.toLowerCase().includes(searchTerm.toLowerCase()))
+            : allEmojis
+        )
+      : []
   );
 
-  // Group filtered emojis by guild
   let groupedEmojis = $derived(() => {
     if (!groupByGuild) return null;
 
@@ -199,7 +226,14 @@
       groups.get(emoji.guildId)!.emojis.push(emoji);
     }
 
-    return Array.from(groups.values());
+    const activeGuildId = $currentGuild?.id?.toString();
+    return Array.from(groups.values()).sort((a, b) => {
+      if (activeGuildId) {
+        if (a.guild.id === activeGuildId && b.guild.id !== activeGuildId) return -1;
+        if (b.guild.id === activeGuildId && a.guild.id !== activeGuildId) return 1;
+      }
+      return a.guild.name.localeCompare(b.guild.name, undefined, { sensitivity: "base" });
+    });
   });
 
   // Get count of all selected items (both Discord and Unicode emojis)
@@ -669,24 +703,37 @@
     </div>
   {/if}
 
-  <!-- Search input -->
   {#if searchable}
     <div class="p-4 pb-2 border-b border-opacity-30" style="border-color: {$colorStore.primary};">
-      <div class="relative">
-        <i
-          class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2"
-          style="color: {$colorStore.muted}; font-size: 16px;"
-        ></i>
-        <input
-          bind:this={searchInputRef}
-          bind:value={searchTerm}
-          type="text"
-          placeholder={m.widgets.emojiSearchPlaceholder()}
-          class="w-full pl-10 pr-3 py-2 rounded-lg border transition-all duration-200"
-          style="background: {$colorStore.primary}08;
-                 border-color: {$colorStore.primary}30;
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2"
+            style="color: {$colorStore.muted}; font-size: 16px;"
+          ></i>
+          <input
+            bind:this={searchInputRef}
+            bind:value={searchTerm}
+            type="text"
+            placeholder={m.widgets.emojiSearchPlaceholder()}
+            class="w-full pl-10 pr-3 py-2 rounded-lg border transition-all duration-200 min-h-[42px]"
+            style="background: {$colorStore.primary}08;
+                   border-color: {$colorStore.primary}30;
+                   color: {$colorStore.text};"
+          />
+        </div>
+        <button
+          type="button"
+          onclick={cycleSortOrder}
+          title={sortLabel}
+          aria-label={sortLabel}
+          class="px-3 rounded-lg border transition-colors min-h-[42px] shrink-0 flex items-center justify-center"
+          style="background: {sortOrder !== 'default' ? $colorStore.selectedSurface : `${$colorStore.primary}08`};
+                 border-color: {sortOrder !== 'default' ? $colorStore.selectedBorder : `${$colorStore.primary}30`};
                  color: {$colorStore.text};"
-        />
+        >
+          <i class="fa-solid {sortIcon}" style="font-size: 14px;" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   {/if}
@@ -737,9 +784,9 @@
     <!-- Loading skeleton (position absolute to prevent size changes) -->
     {#if isLoadingTab}
       <div
-        class="absolute inset-0 grid gap-2 p-4"
+        class="absolute inset-0 grid gap-1.5 p-4"
         class:grid-cols-6={isMobile}
-        class:grid-cols-12={!isMobile}
+        class:grid-cols-8={!isMobile}
         in:fly={{ y: 0, opacity: 0, duration: 150 }}
         out:fly={{ y: 0, opacity: 0, duration: 150 }}
       >
@@ -761,7 +808,7 @@
             {searchTerm ? m.widgets.emojiNoneFound() : m.widgets.emojiNoneAvailable()}
           </div>
         {:else}
-          <div class="grid gap-2" class:grid-cols-6={isMobile} class:grid-cols-12={!isMobile}>
+          <div class="grid gap-1.5" class:grid-cols-6={isMobile} class:grid-cols-8={!isMobile}>
             {#each unicodeEmojis as emoji (emoji.unicode)}
               {@const
                 isSelected = multiple ? (Array.isArray(selected) ? selected : []).includes(emoji.unicode) : selected === emoji.unicode}
@@ -769,22 +816,21 @@
 
               <button
                 type="button"
-                class="emoji-item aspect-square rounded-lg p-2 relative"
+                class="emoji-item aspect-square rounded-md p-0.5 relative"
                 class:opacity-50={!canSelect && !isSelected}
                 class:cursor-not-allowed={!canSelect && !isSelected}
                 disabled={!canSelect && !isSelected}
-                style="background: {isSelected ? `${$colorStore.primary}40` : 'transparent'};
-                     border: 2px solid {isSelected ? $colorStore.primary : 'transparent'};
+                style="background: {isSelected ? $colorStore.selectedSurface : 'transparent'};
+                     border: 1px solid {isSelected ? $colorStore.selectedBorder : 'transparent'};
                      --hover-bg: {$colorStore.primary}20;
                      content-visibility: auto;
-                     contain-intrinsic-size: 56px;"
+                     contain-intrinsic-size: 44px;"
                 onclick={() => selectEmoji({ ...emoji, isUnicode: true })}
                 role="option"
                 aria-selected={isSelected}
                 title={emoji.name}
               >
-                <!-- Unicode emoji -->
-                <div class="w-full h-full flex items-center justify-center text-3xl">
+                <div class="w-full h-full flex items-center justify-center text-2xl leading-none">
                   {emoji.unicode}
                 </div>
 
@@ -813,8 +859,7 @@
             {group.guild.name}
           </div>
 
-          <!-- Emoji grid -->
-          <div class="grid gap-2" class:grid-cols-6={isMobile} class:grid-cols-12={!isMobile}>
+          <div class="grid gap-1.5" class:grid-cols-6={isMobile} class:grid-cols-8={!isMobile}>
             {#each group.emojis as emoji (emoji.id)}
               {@const
                 isSelected = multiple ? selectedArray().some(s => getEmojiId(s) === emoji.id) : selectedIds() === emoji.id}
@@ -822,15 +867,15 @@
 
               <button
                 type="button"
-                class="emoji-item aspect-square rounded-lg p-2 relative"
+                class="emoji-item aspect-square rounded-md p-0.5 relative"
                 class:opacity-50={!canSelect && !isSelected}
                 class:cursor-not-allowed={!canSelect && !isSelected}
                 disabled={!canSelect && !isSelected}
-                style="background: {isSelected ? `${$colorStore.primary}40` : 'transparent'};
-                       border: 2px solid {isSelected ? $colorStore.primary : 'transparent'};
+                style="background: {isSelected ? $colorStore.selectedSurface : 'transparent'};
+                       border: 1px solid {isSelected ? $colorStore.selectedBorder : 'transparent'};
                        --hover-bg: {$colorStore.primary}20;
                        content-visibility: auto;
-                       contain-intrinsic-size: 56px;"
+                       contain-intrinsic-size: 44px;"
                 onclick={() => selectEmoji(emoji)}
                 role="option"
                 aria-selected={isSelected}
@@ -859,8 +904,7 @@
         </div>
       {/each}
     {:else}
-      <!-- Ungrouped grid -->
-      <div class="grid gap-2" class:grid-cols-6={isMobile} class:grid-cols-12={!isMobile}>
+      <div class="grid gap-1.5" class:grid-cols-6={isMobile} class:grid-cols-8={!isMobile}>
         {#each filteredEmojis as emoji (emoji.id)}
           {@const
             isSelected = multiple ? selectedArray().some(s => getEmojiId(s) === emoji.id) : selectedIds() === emoji.id}
@@ -868,15 +912,15 @@
 
           <button
             type="button"
-            class="emoji-item aspect-square rounded-lg p-2 relative"
+            class="emoji-item aspect-square rounded-md p-0.5 relative"
             class:opacity-50={!canSelect && !isSelected}
             class:cursor-not-allowed={!canSelect && !isSelected}
             disabled={!canSelect && !isSelected}
-            style="background: {isSelected ? `${$colorStore.primary}40` : 'transparent'};
-                   border: 2px solid {isSelected ? $colorStore.primary : 'transparent'};
+            style="background: {isSelected ? $colorStore.selectedSurface : 'transparent'};
+                   border: 1px solid {isSelected ? $colorStore.selectedBorder : 'transparent'};
                    --hover-bg: {$colorStore.primary}20;
                    content-visibility: auto;
-                   contain-intrinsic-size: 56px;"
+                   contain-intrinsic-size: 44px;"
             onclick={() => selectEmoji(emoji)}
             role="option"
             aria-selected={isSelected}

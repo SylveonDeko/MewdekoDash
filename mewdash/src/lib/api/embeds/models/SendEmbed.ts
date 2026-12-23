@@ -52,3 +52,19 @@ export interface SendEmbedResult {
   personaName: string | null;
   mentionsSuppressed: boolean;
 }
+
+export interface EditEmbedRequest {
+  userId: bigint;
+  channelId: bigint;
+  messageId: bigint;
+  jsonCode: string;
+}
+
+export interface PostedEmbedResponse {
+  messageId: bigint;
+  channelId: bigint;
+  channelName: string;
+  jsonCode: string;
+  sentViaWebhook: boolean;
+  webhookUsername: string | null;
+}

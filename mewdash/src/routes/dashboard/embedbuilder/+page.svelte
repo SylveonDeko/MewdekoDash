@@ -750,6 +750,105 @@
     }
   }
 
+  let sendMode = $state<"send" | "edit">("send");
+  let editTargetInput = $state("");
+  let loadingEditMessage = $state(false);
+  let loadedEditTarget = $state<{ channelId: string; channelName: string; messageId: string } | null>(null);
+  let lastSendResultEdited = $state(false);
+
+  function parseMessageTarget(raw: string): { channelId: string; messageId: string } | null {
+    const trimmed = raw.trim();
+    const linkMatch = trimmed.match(/\/channels\/(?:\d+|@me)\/(\d+)\/(\d+)/);
+    if (linkMatch) {
+      return { channelId: linkMatch[1], messageId: linkMatch[2] };
+    }
+    if (/^\d{15,22}$/.test(trimmed) && selectedSendChannelId) {
+      return { channelId: selectedSendChannelId, messageId: trimmed };
+    }
+    return null;
+  }
+
+  async function loadPostedEmbed() {
+    const guild = get(currentGuild);
+    if (!guild || !data.user?.id) {
+      showNotificationMessage(m.embedbuilder.pageNotifySendLogin(), "error");
+      return;
+    }
+
+    const parsed = parseMessageTarget(editTargetInput);
+    if (!parsed) {
+      showNotificationMessage(m.embedbuilder.pageNotifyInvalidTarget(), "error");
+      return;
+    }
+
+    loadingEditMessage = true;
+    try {
+      const loaded = await embedsApi.getPostedMessage(
+        BigInt(guild.id),
+        BigInt(parsed.channelId),
+        BigInt(parsed.messageId),
+        data.user.id
+      );
+      selectedSendChannelId = loaded.channelId.toString();
+      loadedEditTarget = {
+        channelId: loaded.channelId.toString(),
+        channelName: loaded.channelName,
+        messageId: loaded.messageId.toString()
+      };
+      applyImportedJson(loaded.jsonCode, false);
+      showNotificationMessage(m.embedbuilder.pageNotifyLoaded({ channel: loaded.channelName }));
+    } catch (error: any) {
+      logger.error("Failed to load posted message:", error);
+      showNotificationMessage(error?.message || m.embedbuilder.pageNotifyLoadFailed(), "error");
+    } finally {
+      loadingEditMessage = false;
+    }
+  }
+
+  function clearEditTarget() {
+    loadedEditTarget = null;
+    editTargetInput = "";
+  }
+
+  async function editCurrentEmbed() {
+    const guild = get(currentGuild);
+    if (!guild || !data.user?.id) {
+      showNotificationMessage(m.embedbuilder.pageNotifySendLogin(), "error");
+      return;
+    }
+
+    const target = loadedEditTarget
+      ? { channelId: loadedEditTarget.channelId, messageId: loadedEditTarget.messageId }
+      : parseMessageTarget(editTargetInput);
+    if (!target) {
+      showNotificationMessage(m.embedbuilder.pageNotifyInvalidTarget(), "error");
+      return;
+    }
+
+    const exportData = buildExportData();
+    if (Object.keys(exportData).length === 0) {
+      showNotificationMessage(m.embedbuilder.pageNotifyNothingToSend(), "error");
+      return;
+    }
+
+    sending = true;
+    try {
+      lastSendResult = await embedsApi.editEmbed(BigInt(guild.id), {
+        userId: data.user.id,
+        channelId: BigInt(target.channelId),
+        messageId: BigInt(target.messageId),
+        jsonCode: JSON.stringify(exportData)
+      });
+      lastSendResultEdited = true;
+      showNotificationMessage(m.embedbuilder.pageNotifyEdited({ channel: lastSendResult.channelName }));
+    } catch (error: any) {
+      logger.error("Failed to edit embed:", error);
+      showNotificationMessage(error?.message || m.embedbuilder.pageNotifyEditFailed(), "error");
+    } finally {
+      sending = false;
+    }
+  }
+
   /**
    * Sends the current builder state to the selected channel, either as the bot or through a webhook.
    * The bot re-checks every permission, so a rejection here is authoritative.
@@ -798,6 +897,7 @@
         webhookAvatarUrl:
           viaWebhook && !selectedPersonaId && webhookAvatarUrl.trim() ? webhookAvatarUrl.trim() : null
       });
+      lastSendResultEdited = false;
 
       showNotificationMessage(
         lastSendResult.mentionsSuppressed
@@ -2027,6 +2127,15 @@
                 canSend={!sending && !!selectedSendChannelId && canCopyJson && !embedPermissionBlock && validationErrors.length === 0}
                 hasValidationErrors={validationErrors.length > 0}
                 lastResult={lastSendResult}
+                lastResultEdited={lastSendResultEdited}
+                bind:mode={sendMode}
+                bind:editTargetInput
+                {loadingEditMessage}
+                {loadedEditTarget}
+                canEdit={!sending && (!!loadedEditTarget || !!parseMessageTarget(editTargetInput)) && canCopyJson && !embedPermissionBlock && validationErrors.length === 0}
+                onloadedit={loadPostedEmbed}
+                onclearedit={clearEditTarget}
+                onedit={editCurrentEmbed}
                 onmanage={() => (showPersonaManager = true)}
                 onsend={() => (showSendConfirm = true)}
               />
@@ -2479,6 +2588,15 @@
             canSend={!sending && !!selectedSendChannelId && canCopyJson && !embedPermissionBlock && validationErrors.length === 0}
             hasValidationErrors={validationErrors.length > 0}
             lastResult={lastSendResult}
+            lastResultEdited={lastSendResultEdited}
+            bind:mode={sendMode}
+            bind:editTargetInput
+            {loadingEditMessage}
+            {loadedEditTarget}
+            canEdit={!sending && (!!loadedEditTarget || !!parseMessageTarget(editTargetInput)) && canCopyJson && !embedPermissionBlock && validationErrors.length === 0}
+            onloadedit={loadPostedEmbed}
+            onclearedit={clearEditTarget}
+            onedit={editCurrentEmbed}
             onmanage={() => (showPersonaManager = true)}
             onsend={() => (showSendConfirm = true)}
           />

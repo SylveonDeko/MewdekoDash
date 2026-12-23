@@ -37,6 +37,7 @@
   /** The menu open in the editor. A null menu means a new one; the key remounts the editor. */
   interface EditorTarget {
     menu: RoleMenu | null;
+    duplicateFrom?: RoleMenu | null;
     key: number;
   }
 
@@ -205,11 +206,11 @@
    * Opens the editor for a new menu, or for an existing one.
    * @param menu The menu, or null for a new one
    */
-  async function openEditor(menu: RoleMenu | null) {
+  async function openEditor(menu: RoleMenu | null, duplicateFrom: RoleMenu | null = null) {
     if (!(await confirmDiscard())) return;
     editorCounter += 1;
-    editorDirty = false;
-    editing = { menu, key: editorCounter };
+    editorDirty = duplicateFrom !== null;
+    editing = { menu, duplicateFrom, key: editorCounter };
     view = "menus";
   }
 
@@ -492,6 +493,15 @@
                 </button>
                 <button
                   type="button"
+                  class="flex items-center justify-center gap-2 px-4 rounded-lg min-h-[44px] text-sm font-medium"
+                  style={ghostStyle}
+                  onclick={() => openEditor(null, menu)}
+                >
+                  <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                  {m.roleMenus.menuDuplicate()}
+                </button>
+                <button
+                  type="button"
                   class="flex items-center justify-center gap-2 px-4 rounded-lg min-h-[44px] text-sm font-medium disabled:opacity-50"
                   style={ghostStyle}
                   onclick={() => toggleEnabled(menu)}
@@ -542,6 +552,7 @@
   {#key editing.key}
     <RoleMenuEditor
       menu={editing.menu}
+      duplicateFrom={editing.duplicateFrom ?? null}
       {lookups}
       {user}
       {groups}

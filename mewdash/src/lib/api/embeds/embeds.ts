@@ -3,8 +3,10 @@ import { apiRequest } from "../core";
 import type {
   CreateEmbedPersonaRequest,
   CreateSavedEmbedRequest,
+  EditEmbedRequest,
   EmbedImage,
   EmbedPersona,
+  PostedEmbedResponse,
   SavedEmbed,
   SendableChannel,
   SendEmbedRequest,
@@ -95,6 +97,12 @@ export const embedsApi = {
    */
   sendEmbed: (guildId: bigint, request: SendEmbedRequest) =>
     apiRequest<SendEmbedResult>(`Embeds/send/${guildId}`, "POST", request),
+
+  getPostedMessage: (guildId: bigint, channelId: bigint, messageId: bigint, userId: bigint) =>
+    apiRequest<PostedEmbedResponse>(`Embeds/message/${guildId}/${channelId}/${messageId}?userId=${userId}`),
+
+  editEmbed: (guildId: bigint, request: EditEmbedRequest) =>
+    apiRequest<SendEmbedResult>(`Embeds/edit/${guildId}`, "PUT", request),
 
   /**
    * Gets a user's personal "send as" personas.
