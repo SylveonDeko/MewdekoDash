@@ -80,11 +80,13 @@
   }
 
   async function fetchGreets(quiet = false) {
+    const id = guildId;
+    if (!id) return;
     try {
       if (!quiet) loading = true;
-      greets = await multiGreetApi.getMultiGreets(guildId);
+      greets = await multiGreetApi.getMultiGreets(id);
       deleteTimes = Object.fromEntries(greets.map(greet => [greet.id, secondsOf(greet)]));
-      greetType = await multiGreetApi.getMultiGreetType(guildId);
+      greetType = await multiGreetApi.getMultiGreetType(id);
       if (greetType !== MultiGreetType.Off) lastMode = greetType;
     } catch (err) {
       logger.error("Failed to fetch greets:", err);
